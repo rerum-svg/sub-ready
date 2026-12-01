@@ -130,6 +130,8 @@ PASS school import: a bank lesson becomes a period’s any-day plan
 PASS school import: a binder file is refused clearly
 PASS hand-off: seating-chart and pronunciation names join the hidden list -- Jaylen
 Noah
+Ava T Jaylen
+Noah
 Ava T.
 Maya L.
 Will R.
@@ -151,11 +153,12 @@ Student11
 Student12
 Student13
 S
-PASS hand-off: a chart-only name never reaches the AI prompt
-PASS new features: no requests to any other server
-PASS compare page loads (HTTP 200)
-PASS compare page: 6 rows
-PASS compare page: 5 source links
-PASS mobile: no horizontal overflow
-PASS no requests to any other server
-PASS no JS errors
+PASS hand-off: a chart-only name never reaches the AI prompt 
+PASS new features: no requests to any other server 
+PASS compare page loads (HTTP 200) 
+PASS compare page: 6 rows 
+PASS compare page: 5 source links 
+PASS mobile: no horizontal overflow 
+PASS no requests to any other server 
+PASS no JS errors 
+134 passed, 0 failed

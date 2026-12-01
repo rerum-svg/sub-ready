@@ -1,0 +1,123 @@
+PASS index.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS index.html: button is collapsed and linked to the panel 
+PASS index.html: panel starts hidden 
+PASS index.html: click opens the panel (aria-expanded=true) 
+PASS index.html: panel is a dialog titled "Ask Met" 
+PASS index.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS index.html: focus moves to the question box 
+PASS index.html: the question box has a label 
+PASS index.html: log is a polite live region 
+PASS binder.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS binder.html: button is collapsed and linked to the panel 
+PASS binder.html: panel starts hidden 
+PASS binder.html: click opens the panel (aria-expanded=true) 
+PASS binder.html: panel is a dialog titled "Ask Met" 
+PASS binder.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS binder.html: focus moves to the question box 
+PASS binder.html: the question box has a label 
+PASS binder.html: log is a polite live region 
+PASS compare.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS compare.html: button is collapsed and linked to the panel 
+PASS compare.html: panel starts hidden 
+PASS compare.html: click opens the panel (aria-expanded=true) 
+PASS compare.html: panel is a dialog titled "Ask Met" 
+PASS compare.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS compare.html: focus moves to the question box 
+PASS compare.html: the question box has a label 
+PASS compare.html: log is a polite live region 
+PASS request.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS request.html: button is collapsed and linked to the panel 
+PASS request.html: panel starts hidden 
+PASS request.html: click opens the panel (aria-expanded=true) 
+PASS request.html: panel is a dialog titled "Ask Met" 
+PASS request.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS request.html: focus moves to the question box 
+PASS request.html: the question box has a label 
+PASS request.html: log is a polite live region 
+PASS index.html: nav and footer link to request.html 
+PASS binder.html: nav and footer link to request.html 
+PASS compare.html: nav and footer link to request.html 
+PASS request.html: nav and footer link to request.html 
+PASS trial answer says 3-day (from js/config.js) Met says:
+
+The class binder has a 3-day free trial with no card and no account. A trial th
+PASS live config trial is 3 days 3
+PASS pricing: $5 Teacher, $49 Building, PayPal Met says:
+
+The one-day tool is free. After the 3-day free trial, the class binde
+PASS cancel: PayPal Settings > Payments > Manage automatic payments Met says:
+
+You cancel in PayPal, not on Sub-Ready: open PayPal and go to Setting
+PASS privacy: no server, no analytics Met says:
+
+Sub-Ready is a static web page with no server, no account, no databas
+PASS on-device AI: Chrome 148 and 22 GB 
+PASS unlock answer mentions the I- subscription ID Met says:
+
+After you approve the subscription in PayPal, Sub-Ready shows a thank
+PASS printing answer mentions the print dialog / PDF 
+PASS refund: no promise, points to PayPal 
+PASS Met explains its name (mèt, Kreyòl for teacher) 
+PASS unknown question: says it does not know Met says:
+
+I do not know the answer to that, and I would rather say so than gues
+PASS unknown question: points to the request page 
+PASS the question and answers are in the log in order 
+PASS chat stored nothing in the browser 
+PASS chat made no outside requests []
+PASS a suggested-question chip asks and answers 
+PASS the bot link opens the request page https://getsubready.com/request.html
+PASS button can take keyboard focus 
+PASS Enter on the button opens Met and focuses the box 
+PASS typing and Enter sends the question and gets an answer 
+PASS focus stays in the question box after sending 
+PASS Tab walks from the box through Send and the request link inside the panel ['metSend||', '||request.html', '||']
+PASS Shift+Tab reaches every suggestion chip and the close button ['request', 'cancel', 'privacy', 'trial-length', 'pricing', 'how-it-works', '', 'metLog', 'metClose']
+PASS Tab from the box goes to Send 
+PASS Escape closes the panel 
+PASS Escape returns focus to the Ask Met button 
+PASS Space on the button reopens it 
+PASS the close button closes it and returns focus 
+PASS every control in the panel has an accessible name 
+PASS Met is hidden in print 
+PASS headline: build it for you, usually within a few days Need something Sub-Ready doesn’t do yet? Tell us and we’ll build it for you, usually within a few days.
+PASS page says we can’t promise every request 
+PASS page says a free GitHub account is needed 
+PASS page warns the issue is public and to leave out student names 
+PASS page says no email is collected and has no email field 
+PASS fields: need, why, grade/subject 
+PASS every field has a visible label 
+PASS empty form: asks for what they need, opens nothing 
+PASS without the public/no-student-names tick it refuses 
+PASS live preview shows the exact issue text 
+PASS opens https://github.com/rerum-svg/sub-ready/issues/new in a new tab https://github.com/rerum-svg/sub-ready/issues/new?title=Feature%20request%3A%20A%20report%
+PASS issue title is prefilled Feature request: A report card comment generator, with names left out
+PASS issue body has what / why / grade and no email 
+PASS issue label is enhancement 
+PASS a fallback link is shown too 
+PASS status tells them to press Submit on GitHub 
+PASS Copy request copies the title and body Feature request: A report card comment generator, with names
+PASS Copy request says nothing was sent 
+PASS the need box caps at 1200 characters 
+PASS the form can be submitted from the keyboard 
+PASS Met on the request page: honest about speed ("usually deliver within a few days") Met says:
+
+We aim to build what teachers ask for and usually deliver within a fe
+PASS mobile: panel fits the screen {'x': 8, 'y': 20, 'width': 374, 'height': 710}
+PASS mobile: no horizontal scroll 
+PASS mobile: request page has no horizontal scroll 
+PASS no console or page errors []
+PASS no outside requests were made while using Met and the request form []
+96 passed, 0 failed
