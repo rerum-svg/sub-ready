@@ -76,7 +76,7 @@ check('onfile', 'lists the 6 folder items the binder really keeps', (onfile.matc
 check('onfile', 'main button opens the binder with a fixed ?src=onfile label', /href="binder.html\?src=onfile"[^>]*>Build my emergency plan</.test(onfile) || /id="onfileBinder" href="binder.html\?src=onfile">Build my emergency plan</.test(onfile));
 check('onfile', 'second button goes to the free one-day tool', /href="#tool">Or fix tomorrow&rsquo;s plan, free</.test(onfile));
 check('onfile', 'no stats, quotes from people, prices or urgency', !/\d+\s*%|\d+\s*(teachers|users|schools)\b|\$\d|&ldquo;|testimonial|hurry|act now|limited time/i.test(onfile));
-check('onfile', 'states the trial terms the binder actually uses (14 days, no card, no account)', /Free for 14 days, no card, no account/.test(onfile) && /TRIAL_DAYS:\s*14/.test(read('js/config.js')));
+check('onfile', 'states the trial terms the binder actually uses (3 days, no card, no account)', /Free for 3 days, no card, no account/.test(onfile) && /TRIAL_DAYS:\s*3/.test(read('js/config.js')));
 
 let md = '# Design test results\n\nCommand: `node tests/run-design-tests.js`  \n**' + pass + ' passed, ' + fail + ' failed**\n\n| Group | Check | Result |\n|---|---|---|\n';
 rows.forEach(r => { md += '| ' + r[0] + ' | ' + r[1].replace(/\|/g, '/') + ' | ' + (r[2] ? 'PASS' : '**FAIL**') + ' |\n'; });

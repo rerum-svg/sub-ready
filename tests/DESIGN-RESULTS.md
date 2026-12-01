@@ -48,4 +48,4 @@ Command: `node tests/run-design-tests.js`
 | onfile | main button opens the binder with a fixed ?src=onfile label | PASS |
 | onfile | second button goes to the free one-day tool | PASS |
 | onfile | no stats, quotes from people, prices or urgency | PASS |
-| onfile | states the trial terms the binder actually uses (14 days, no card, no account) | PASS |
+| onfile | states the trial terms the binder actually uses (3 days, no card, no account) | PASS |

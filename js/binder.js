@@ -13,13 +13,13 @@
     persistent = false;
     var mem = {}; store = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } };
   }
-  // ---------- access: free one-day tool, 14-day binder trial, then the Teacher plan ----------
+  // ---------- access: free one-day tool, 3-day binder trial, then the Teacher plan ----------
   // The binder always loads and renders. When the trial has ended it is locked for editing and printing only:
   // nothing is deleted, and Export always works.
   var P = window.SubReadyPlans;
   var pstate = P.readState(store);
   var acc = P.access(CFG, pstate);
-  if (acc.mode === 'trial' && !pstate.trialStart) { P.ensureTrialStart(store); pstate = P.readState(store); acc = P.access(CFG, pstate); }
+  if (acc.mode === 'trial' && !pstate.trialStart) { P.ensureTrialStart(store, Date.now(), CFG); pstate = P.readState(store); acc = P.access(CFG, pstate); }
   var locked = !acc.enabled;
   var LOCK_ALLOWED = ['exportBtn'];
 

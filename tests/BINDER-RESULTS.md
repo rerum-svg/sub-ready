@@ -1,8 +1,8 @@
 # Class binder test results
 
-Run: 2026-12-01T22:27:15.404Z (UTC)  
+Run: 2026-12-01T23:42:06.679Z (UTC)  
 Command: `node tests/run-binder-tests.js`  
-**211 passed, 0 failed** (211 checks)
+**215 passed, 0 failed** (215 checks)
 
 Rendered packs: `tests/out/pack-emergency.html`, `tests/out/pack-day.html`
 
@@ -43,18 +43,18 @@ Rendered packs: `tests/out/pack-emergency.html`, `tests/out/pack-day.html`
 | plans & trial | shipped config: Teacher plan id set | PASS |  |
 | plans & trial | shipped config: Building plan id set | PASS |  |
 | plans & trial | shipped config: one client id (the Sub-Ready app) for both plans | PASS |  |
-| plans & trial | shipped config: trial switch on, 14 days | PASS |  |
+| plans & trial | shipped config: trial switch on, 3 days | PASS |  |
 | plans & trial | no old EARLY_ACCESS / PRO_URL switches left | PASS |  |
 | plans & trial | SDK url: client id, vault=true, intent=subscription | PASS |  |
 | plans & trial | both plans for sale with the shipped config | PASS |  |
 | plans & trial | Building plan not for sale while its id is empty | PASS |  |
 | plans & trial | malformed plan id is treated as empty | PASS |  |
-| plans & trial | trial day 0: enabled, 14 days left | PASS |  |
-| plans & trial | trial day 13: enabled, 1 day left | PASS |  |
-| plans & trial | trial day 13, 23:45 later: still enabled | PASS |  |
-| plans & trial | trial day 14: locked | PASS |  |
-| plans & trial | trial day 15: locked, "Trial ended" | PASS |  |
-| plans & trial | trial ends exactly 14 days after start | PASS |  |
+| plans & trial | trial day 0: enabled, 3 days left | PASS |  |
+| plans & trial | trial day 2: enabled, 1 day left | PASS |  |
+| plans & trial | trial day 2, 23:45 later: still enabled | PASS |  |
+| plans & trial | trial day 3: locked | PASS |  |
+| plans & trial | trial day 4: locked, "Trial ended" | PASS |  |
+| plans & trial | trial ends exactly 3 days after start | PASS |  |
 | plans & trial | clock set back before the start counts as day 0 | PASS |  |
 | plans & trial | no trial start yet -> full trial | PASS |  |
 | plans & trial | unlocked after the trial -> enabled as Teacher plan | PASS |  |
@@ -62,7 +62,11 @@ Rendered packs: `tests/out/pack-emergency.html`, `tests/out/pack-day.html`
 | plans & trial | switch off -> binder free for everyone, even after day 15 | PASS |  |
 | plans & trial | no Teacher plan id -> nothing to buy, binder stays free | PASS |  |
 | plans & trial | trial starts on first use and is stored locally | PASS |  |
+| plans & trial | a new trial stores the current length (3 days) | PASS |  |
 | plans & trial | a later visit never moves the start date | PASS |  |
+| plans & trial | legacy trial (start saved, no length) keeps 14 days: 1 day left on day 13 | PASS |  |
+| plans & trial | legacy trial locks at 14 days | PASS |  |
+| plans & trial | ensureTrialStart backfills 14 days onto a legacy trial and does not restart it | PASS |  |
 | plans & trial | subscription id accepted: I- prefix, trimmed, upper-cased | PASS |  |
 | plans & trial | bad subscription ids rejected | PASS |  |
 | plans & trial | unlock (after PayPal approval) saves the flag and the id | PASS |  |

@@ -8,7 +8,7 @@ A free, static web tool for teachers: paste rough sub-plan notes, answer 5–8 t
 
 ## Plans and payment
 
-- **The one-day tool is free.** The class binder has a **14-day free trial** that starts the first time the binder is opened in a browser (`localStorage` key `subready.trialStart`). After that it asks for the **Teacher plan ($5/month)** or the **Building plan ($49/month)**, both PayPal subscriptions in David's own PayPal business account.
+- **The one-day tool is free.** The class binder has a **3-day free trial** that starts the first time the binder is opened in a browser (`localStorage` keys `subready.trialStart` and `subready.trialDays`). A trial already in progress keeps the length it started with. After that it asks for the **Teacher plan ($5/month)** or the **Building plan ($49/month)**, both PayPal subscriptions in David's own PayPal business account.
 - **Nothing is ever deleted when a trial ends.** The binder is shown read-only (editing, import, delete and printing paused) and **Export always works**.
 - **PayPal loads only after a Subscribe click** (`js/paypal.js`). Before that, no page makes any outside request. Only the plan id goes to PayPal; no class or student data.
 - After approval, a thank-you panel shows the PayPal subscription ID, and `subready.unlocked` + `subready.subscriptionId` are saved locally. **Restore on another device**: paste the ID to unlock that browser. This is honor-based: there's no server, so the ID is not checked with PayPal.

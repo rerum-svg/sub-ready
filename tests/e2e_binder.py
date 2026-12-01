@@ -50,11 +50,11 @@ with sync_playwright() as p:
 
     r = pg.goto(base + 'binder.html', wait_until='networkidle')
     ok('binder page loads (HTTP %s)' % r.status, r.status == 200)
-    ok('day 0: labeled "Free trial \u00b7 14 days left"', pg.text_content('#accessLabel') == 'Free trial \u00b7 14 days left', pg.text_content('#accessLabel'))
+    ok('day 0: labeled "Free trial \u00b7 3 days left"', pg.text_content('#accessLabel') == 'Free trial \u00b7 3 days left', pg.text_content('#accessLabel'))
     ok('day 0: trial start saved in this browser', pg.evaluate("localStorage.getItem('subready.trialStart')") is not None)
     ok('says it is saved only in this browser', 'only in this browser' in pg.text_content('.privacy-note'))
     tn = pg.text_content('#trialNote')
-    ok('trial note: 14 days, nothing deleted, export always works, $5/month', pg.is_visible('#trialNote') and '14-day free trial' in tn and 'always export' in tn and '$5/month' in tn, tn)
+    ok('trial note: 3 days, nothing deleted, export always works, $5/month', pg.is_visible('#trialNote') and '3-day free trial' in tn and 'always export' in tn and '$5/month' in tn, tn)
     ok('day 0: subscribe offered but PayPal not loaded', pg.locator('#gatePlans [data-subscribe=teacher]').count() == 1 and pg.locator('script[src*="paypal.com"]').count() == 0)
     ok('default contact roles offered', pg.locator('.contact-row').count() == 3)
 
@@ -186,7 +186,7 @@ with sync_playwright() as p:
     ok('hand-off: used once (cleared after reload)', pg.input_value('#plan') == '')
 
     # ---------- Landing pricing ----------
-    ok('landing: binder labeled 14-day free trial', '14-day free trial' in pg.text_content('#pro'))
+    ok('landing: binder labeled 3-day free trial', '3-day free trial' in pg.text_content('#pro'))
     ok('landing: honest pricing, cancel anytime in PayPal', all(x in pg.text_content('#pro') for x in ['$5/month per teacher', '$49/month per school', 'Cancel anytime in PayPal']))
     ok('landing: privacy says checkout runs on PayPal with no class or student data', 'checkout runs on PayPal' in pg.text_content('#privacy') and 'no class or student data' in pg.text_content('#privacy') and 'no analytics' in pg.text_content('#privacy'))
 
@@ -196,7 +196,7 @@ with sync_playwright() as p:
     FAKE_SDK = """window.paypal={Buttons:function(o){return{render:function(el){var b=document.createElement('button');b.type='button';b.textContent='Fake PayPal';b.className='fake-pp';
       b.onclick=function(){Promise.resolve(o.createSubscription({},{subscription:{create:function(x){window.__ppCreate=x;return Promise.resolve('I-FAKE');}}})).then(function(){o.onApprove({subscriptionID:window.__ppSubId||'I-TESTSUB12345'},{});});};
       (typeof el==='string'?document.querySelector(el):el).appendChild(b);return Promise.resolve();}};}};"""
-    def plan_ctx(days_ago, stub=True, seed=True, cfg=None):
+    def plan_ctx(days_ago, stub=True, seed=True, cfg=None, trial_days=3):
         c = b.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True)
         reqs = []
         if stub:
@@ -207,17 +207,21 @@ with sync_playwright() as p:
         p_.on('request', lambda r: reqs.append(r.url))
         p_.goto(base + 'binder.html', wait_until='networkidle')
         if seed:
-            p_.evaluate("([fix, start]) => { localStorage.setItem('subready.binder.v1', JSON.stringify(fix)); localStorage.setItem('subready.trialStart', String(start)); }", [FIX, int(time.time() * 1000) - days_ago])
+            p_.evaluate("([fix, start, days]) => { localStorage.setItem('subready.binder.v1', JSON.stringify(fix)); localStorage.setItem('subready.trialStart', String(start)); if (days != null) localStorage.setItem('subready.trialDays', String(days)); }", [FIX, int(time.time() * 1000) - days_ago, trial_days])
             p_.reload(wait_until='networkidle')
         return c, p_, reqs
     def pp_reqs(reqs): return [u for u in reqs if 'paypal.com' in u or 'paypalobjects.com' in u]
 
-    # Day 13: still in the trial
-    c13, p13, r13 = plan_ctx(13 * DAYMS + 3600000)
-    ok('day 13: "1 day left", binder editable', p13.text_content('#accessLabel') == 'Free trial \u00b7 1 day left' and p13.locator('#app section.card[inert]').count() == 0, p13.text_content('#accessLabel'))
-    p13.fill('[data-shared=room]', '215'); p13.wait_for_function("document.getElementById('saveStatus').textContent.indexOf('Saved') === 0")
-    ok('day 13: edits still save', '"room":"215"' in p13.evaluate("localStorage.getItem('subready.binder.v1')"))
-    c13.close()
+    # Day 2: still in the 3-day trial
+    c2, p2, r2 = plan_ctx(2 * DAYMS + 3600000)
+    ok('day 2: "1 day left", binder editable', p2.text_content('#accessLabel') == 'Free trial \u00b7 1 day left' and p2.locator('#app section.card[inert]').count() == 0, p2.text_content('#accessLabel'))
+    p2.fill('[data-shared=room]', '215'); p2.wait_for_function("document.getElementById('saveStatus').textContent.indexOf('Saved') === 0")
+    ok('day 2: edits still save', '"room":"215"' in p2.evaluate("localStorage.getItem('subready.binder.v1')"))
+    c2.close()
+    # A trial started under the old 14-day terms, with no length saved, keeps 14 days
+    cleg, pleg, _ = plan_ctx(13 * DAYMS + 3600000, trial_days=None)
+    ok('legacy 14-day trial: 1 day left on day 13, still editable', pleg.text_content('#accessLabel') == 'Free trial \u00b7 1 day left' and pleg.locator('#app section.card[inert]').count() == 0, pleg.text_content('#accessLabel'))
+    cleg.close()
 
     # Day 15: locked, nothing lost, export works
     c15, p15, r15 = plan_ctx(15 * DAYMS)
@@ -284,7 +288,7 @@ with sync_playwright() as p:
     cr.close()
 
     # Building plan hidden while its id is empty
-    cfg_nob = "window.SUB_READY_CONFIG={PAYPAL_CLIENT_ID:'" + CLIENT + "',TEACHER_PLAN_ID:'P-4HY43543H4125745JNMEW6UY',BUILDING_PLAN_ID:'',TRIAL_ON:true,TRIAL_DAYS:14};"
+    cfg_nob = "window.SUB_READY_CONFIG={PAYPAL_CLIENT_ID:'" + CLIENT + "',TEACHER_PLAN_ID:'P-4HY43543H4125745JNMEW6UY',BUILDING_PLAN_ID:'',TRIAL_ON:true,TRIAL_DAYS:3};"
     cn = b.new_context(viewport={'width': 1280, 'height': 900})
     cn.route('**/js/config.js', lambda route: route.fulfill(status=200, content_type='application/javascript', body=cfg_nob))
     pn = cn.new_page(); pn.goto(base, wait_until='networkidle')
