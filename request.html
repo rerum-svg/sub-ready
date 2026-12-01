@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a feature: Sub-Ready</title>
+<meta name="description" content="Need something Sub-Ready doesn't do yet? Tell us and we'll build it for you, usually within a few days.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e8743b'/><path d='M18 34l9 9 19-21' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="theme-color" content="#eef2fb">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip no-print" href="#main">Skip to the form</a>
+<header class="site no-print">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#10003;</span> Sub-Ready</a>
+    <nav><a href="binder.html">Class binder</a><a href="compare.html">Compare</a><a href="request.html" aria-current="page">Request a feature</a><a href="index.html#tool" class="btn small">One-day plan</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <p class="eyebrow" style="margin-top:28px">Request a feature</p>
+  <h1>Need something Sub-Ready doesn&rsquo;t do yet? Tell us and we&rsquo;ll build it for you, usually within a few days.</h1>
+  <p class="lede">Sub-Ready is built for teachers, and teachers decide what comes next. Describe what you need and we&rsquo;ll work on it. We deliver fast: most requests we take on ship within a few days. We can&rsquo;t promise every request, and we&rsquo;ll be straight with you if one isn&rsquo;t a fit.</p>
+
+  <section class="card req-card" aria-labelledby="reqTitle">
+    <h2 id="reqTitle">Your request</h2>
+    <form id="reqForm" novalidate>
+      <label for="need">What do you need? <span class="req-star" aria-hidden="true">(required)</span></label>
+      <textarea id="need" name="need" rows="5" maxlength="1200" required aria-describedby="needHint" placeholder="e.g. A way to write report-card comments from my own notes"></textarea>
+      <p class="hint" id="needHint">Describe it in your own words. <span id="needCount">0</span> / 1200</p>
+
+      <label for="why">Why do you need it? <span class="muted">(optional)</span></label>
+      <textarea id="why" name="why" rows="3" maxlength="800" placeholder="What does it save you, or what goes wrong without it?"></textarea>
+
+      <label for="grade">Grade or subject <span class="muted">(optional)</span></label>
+      <input id="grade" name="grade" type="text" maxlength="80" autocomplete="off" placeholder="e.g. 7th grade ELA">
+
+      <div class="req-warn" role="note">
+        <p><strong>This will be public.</strong> Your request becomes a public GitHub issue that anyone can read. Please leave out student names, your students&rsquo; information, and anything private. We don&rsquo;t collect your email: replies and updates happen on the issue itself, and shipped features show up in &ldquo;What&rsquo;s new&rdquo; on the home page.</p>
+        <label class="check-row"><input type="checkbox" id="okPublic" name="okPublic" required> <span>I understand this will be public, and I haven&rsquo;t included student names or private information.</span></label>
+      </div>
+
+      <details class="req-preview" open>
+        <summary>Preview of exactly what will be posted</summary>
+        <pre id="preview" aria-live="polite">Fill in what you need above.</pre>
+      </details>
+
+      <p id="reqError" class="error" role="alert" hidden></p>
+      <p class="req-actions">
+        <button type="submit" class="btn" id="openIssue">Open as a GitHub issue</button>
+        <button type="button" class="btn ghost" id="copyReq">Copy request</button>
+        <span class="muted" id="reqStatus" role="status"></span>
+      </p>
+      <p class="hint" id="reqLinkRow" hidden>If nothing opened, <a id="reqLink" href="#" target="_blank" rel="noopener">open the prefilled issue here</a>.</p>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="howTitle">
+    <h2 id="howTitle">How sending works</h2>
+    <ol class="req-steps">
+      <li>Click <strong>Open as a GitHub issue</strong>. GitHub opens in a new tab with your request already filled in.</li>
+      <li>Press <strong>Submit new issue</strong> there. <strong>A free GitHub account is needed</strong> to submit it (GitHub will ask you to sign in or sign up).</li>
+      <li>That&rsquo;s it. Follow the issue on GitHub to see our reply.</li>
+    </ol>
+    <p>Sub-Ready has no server and no email intake, so this is how requests reach us without storing anything about you. Don&rsquo;t want a GitHub account? <strong>Copy request</strong> keeps the text so you can save it and send it later, but we can only see requests that are posted as issues.</p>
+    <p class="muted">Everything on this page runs in your browser. Sub-Ready sends nothing until you click through to GitHub and submit there.</p>
+  </section>
+</main>
+<footer class="site-foot no-print"><div class="wrap"><p>Sub-Ready runs in your browser. No accounts, no tracking, no uploads. <a href="request.html">Request a feature</a>.</p></div></footer>
+<script src="js/config.js"></script>
+<script src="js/request-core.js"></script>
+<script src="js/request.js"></script>
+<script src="js/help-core.js"></script>
+<script src="js/help.js"></script>
+</body>
+</html>

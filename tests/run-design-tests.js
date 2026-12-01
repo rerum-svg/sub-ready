@@ -7,7 +7,7 @@ let pass = 0, fail = 0; const rows = [];
 function check(g, name, cond, detail) { rows.push([g, name, !!cond, detail || '']); if (cond) pass++; else { fail++; console.log('FAIL', g, '-', name, detail || ''); } }
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const css = read('styles.css');
-const pages = ['index.html', 'binder.html', 'compare.html'];
+const pages = ['index.html', 'binder.html', 'compare.html', 'request.html'];
 const html = Object.fromEntries(pages.map(p => [p, read(p)]));
 
 // ---------- colour contrast (WCAG 2.1) ----------
