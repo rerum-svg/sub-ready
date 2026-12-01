@@ -353,3 +353,7 @@ table.pk-chart{width:100%;table-layout:fixed;border-collapse:separate;border-spa
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 @media (prefers-reduced-transparency:reduce){.plan-card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.plan-card{background:#fff}}
+
+.askschool{margin:18px 0 8px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.askschool h3{margin-top:0}
+.askschool textarea{width:100%;font-size:.9rem}

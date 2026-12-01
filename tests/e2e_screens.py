@@ -41,6 +41,8 @@ with sync_playwright() as p:
     pg.goto(base, wait_until='networkidle')
     ok('pricing: Teacher and Building subscribe buttons shown', pg.locator('#plans [data-subscribe=teacher]').count() == 1 and pg.locator('#plans [data-subscribe=building]').count() == 1)
     ok('pricing: PayPal SDK not loaded on page load', pg.locator('script[src*="paypal.com"]').count() == 0 and not [u for u in reqs if 'paypal.com' in u])
+    ok('askschool: principal note shown, opens in own email with no recipient', pg.locator('#askschool').is_visible() and (pg.get_attribute('#askEmail', 'href') or '').startswith('mailto:?subject=') and 'src=principal' in pg.input_value('#askNote'))
+    pg.locator('#askschool').screenshot(path=str(screens / (prefix + 'askschool.png')))
     # Empty input validation
     pg.click('#findGaps')
     ok('empty input shows error', pg.is_visible('#inputError'), pg.text_content('#inputError'))

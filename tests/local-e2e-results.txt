@@ -8,6 +8,7 @@ PASS onfile: button opens the binder (?src=onfile)
 PASS onfile: binder page loads from the section button -- http://127.0.0.1:8765/binder.html?src=onfile
 PASS pricing: Teacher and Building subscribe buttons shown
 PASS pricing: PayPal SDK not loaded on page load
+PASS askschool: principal note shown, opens in own email with no recipient
 PASS empty input shows error -- Paste your plan first — even rough notes are fine.
 PASS elem-2nd: gap prompt has no student names
 PASS elem-2nd: 5-8 questions in UI -- 8

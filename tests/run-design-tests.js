@@ -81,5 +81,14 @@ check('onfile', 'states the trial terms the binder actually uses (14 days, no ca
 let md = '# Design test results\n\nCommand: `node tests/run-design-tests.js`  \n**' + pass + ' passed, ' + fail + ' failed**\n\n| Group | Check | Result |\n|---|---|---|\n';
 rows.forEach(r => { md += '| ' + r[0] + ' | ' + r[1].replace(/\|/g, '/') + ' | ' + (r[2] ? 'PASS' : '**FAIL**') + ' |\n'; });
 fs.writeFileSync(path.join(__dirname, 'DESIGN-RESULTS.md'), md);
+// "Ask your school" note (Building plan funnel)
+const ask = (html['index.html'].split('id="askschool"')[1] || '').split('</div>')[0];
+const appjs = read('js/app.js');
+check('askschool', 'pricing has the ask-your-school block after the plan buttons', ask.length > 0 && html['index.html'].indexOf('id="plans"') < html['index.html'].indexOf('id="askschool"'));
+check('askschool', 'note opens in the teacher\'s own email with no recipient prefilled', /mailto:\?subject=/.test(appjs) && !/mailto:[^?'"]/.test(appjs));
+check('askschool', 'says Sub-Ready never sees or sends it', /never sees or sends it/.test(ask));
+check('askschool', 'note uses the real site price and a fixed ?src=principal label', /\$49\/month per school/.test(appjs) && /\?src=principal/.test(appjs) && /BUILDING_PLAN_ID: 'P-/.test(read('js/config.js')));
+check('askschool', 'no stats, testimonials or urgency in the block or note', !/\d+\s*%|\d+\s*(teachers|users|schools)\b|testimonial|hurry|act now|limited time/i.test(ask + appjs.split('Ask your school')[1]));
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

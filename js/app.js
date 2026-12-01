@@ -235,3 +235,33 @@
   window.__subReady = { state: state, setMode: setMode };
   refreshPreview();
 })();
+
+// "Ask your school" note: text only, opened in the teacher's own email app. Nothing is sent by Sub-Ready.
+(function () {
+  var box = document.getElementById('askNote');
+  if (!box) return;
+  var SUBJECT = 'Sub plans a substitute can follow';
+  var NOTE = [
+    'Hi,',
+    '',
+    "I've been using Sub-Ready to get my sub plans and emergency plan ready: https://rerum-svg.github.io/sub-ready/?src=principal",
+    '',
+    "It turns rough notes into a minute-by-minute plan, flags anything a substitute couldn't act on, and prints a front-office pack: cover sheet, schedule, seating chart with name pronunciation, an emergency sheet and an end-of-day note from the sub.",
+    '',
+    'The Building plan is $49/month per school. It adds a shared school file (bell schedule, procedures, contacts by role and an any-day lesson bank) that each teacher imports, so every plan starts with the right basics. Student information stays in each teacher\'s browser; nothing is uploaded.',
+    '',
+    'Could we look at it for our building?',
+    '',
+    'Thanks,'
+  ].join('\n');
+  box.value = NOTE;
+  var mail = document.getElementById('askEmail');
+  mail.href = 'mailto:?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(NOTE);
+  var status = document.getElementById('askStatus');
+  document.getElementById('askCopy').addEventListener('click', function () {
+    var done = function () { status.textContent = 'Copied.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SUBJECT + '\n\n' + NOTE).then(done, function () { box.select(); document.execCommand('copy'); done(); });
+    } else { box.select(); document.execCommand('copy'); done(); }
+  });
+})();
