@@ -13,7 +13,7 @@ A free, static web tool for teachers: paste rough sub-plan notes, answer 5–8 t
 - **PayPal loads only after a Subscribe click** (`js/paypal.js`). Before that, no page makes any outside request. Only the plan id goes to PayPal; no class or student data.
 - After approval, a thank-you panel shows the PayPal subscription ID, and `subready.unlocked` + `subready.subscriptionId` are saved locally. **Restore on another device**: paste the ID to unlock that browser. This is honor-based: there's no server, so the ID is not checked with PayPal.
 - Switch: `TRIAL_ON` in `js/config.js` (false = binder free for everyone). An empty plan id shows that plan as "coming soon". Trial math and unlock logic: `js/plan-core.js`.
-- Every printed pack and end-of-day note ends with "Made with Sub-Ready (free)", `https://rerum-svg.github.io/sub-ready/?src=pack` and a QR drawn on the device. Nothing reads or counts `?src=`; there are no analytics.
+- Every printed pack and end-of-day note ends with "Made with Sub-Ready (free)", `https://getsubready.com/?src=pack` and a QR drawn on the device. Nothing reads or counts `?src=`; there are no analytics.
 
 ## Class binder
 

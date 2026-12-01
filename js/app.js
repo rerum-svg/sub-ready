@@ -244,7 +244,7 @@
   var NOTE = [
     'Hi,',
     '',
-    "I've been using Sub-Ready to get my sub plans and emergency plan ready: https://rerum-svg.github.io/sub-ready/?src=principal",
+    "I've been using Sub-Ready to get my sub plans and emergency plan ready: https://getsubready.com/?src=principal",
     '',
     "It turns rough notes into a minute-by-minute plan, flags anything a substitute couldn't act on, and prints a front-office pack: cover sheet, schedule, seating chart with name pronunciation, an emergency sheet and an end-of-day note from the sub.",
     '',

@@ -107,7 +107,7 @@ with sync_playwright() as p:
     ok('print PDF: page 2 is the schedule', 'Schedule' in pg_texts[1] and '8:00 AM' in pg_texts[1])
     ok('print PDF: page 6 is the end-of-day note', 'End-of-day note' in pg_texts[5] and 'What got done' in pg_texts[5])
     ok('print PDF: last page is the emergency sheet', 'Emergency sheet' in pg_texts[6] and 'Door 6' in pg_texts[6])
-    ok('print PDF: pack ends with "Made with Sub-Ready (free)" + pack URL', 'Made with Sub-Ready (free)' in pg_texts[6] and 'rerum-svg.github.io/sub-ready/?src=pack' in pg_texts[6].replace(' ', ''))
+    ok('print PDF: pack ends with "Made with Sub-Ready (free)" + pack URL', 'Made with Sub-Ready (free)' in pg_texts[6] and 'getsubready.com/?src=pack' in pg_texts[6].replace(' ', ''))
     ok('print PDF: end-of-day note has the footer too', 'Made with Sub-Ready (free)' in pg_texts[5])
     if cv2 is not None:
         big_css = pg.add_style_tag(content='.made-with svg{width:420px !important;height:420px !important}')
@@ -116,7 +116,7 @@ with sync_playwright() as p:
         big_css.evaluate('e => e.remove()')
         img = cv2.imread(qp); img = cv2.copyMakeBorder(img, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=(255, 255, 255))
         data = cv2.QRCodeDetector().detectAndDecode(img)[0] or cv2.QRCodeDetectorAruco().detectAndDecode(img)[0]
-        ok('print footer QR scans to https://rerum-svg.github.io/sub-ready/?src=pack', data == 'https://rerum-svg.github.io/sub-ready/?src=pack', data)
+        ok('print footer QR scans to https://getsubready.com/?src=pack', data == 'https://getsubready.com/?src=pack', data)
         pg.emulate_media(media='print')
     ok('print PDF: no editor text leaked', 'Delete from this browser' not in txt and 'Check my binder' not in txt)
     pg.emulate_media(media='screen')

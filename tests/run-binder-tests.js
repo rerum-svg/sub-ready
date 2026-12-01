@@ -372,9 +372,9 @@ check(g, 'hero claim "5 to 8 questions" matches the tool (enforced 5-8)', /enfor
 // Print footer loop
 const fEm = B.renderPackHTML(B.buildPack(FIX, { mode: 'emergency' }));
 const fDay = B.renderPackHTML(B.buildPack(FIX, { mode: 'day', periods: ['p3'] }));
-const FOOT = 'Made with Sub-Ready (free) \u00b7 https://rerum-svg.github.io/sub-ready/?src=pack';
+const FOOT = 'Made with Sub-Ready (free) \u00b7 https://getsubready.com/?src=pack';
 const lastSheet = (h) => h.split('<section class="sheet').pop();
-check(g, 'footer: pack URL is the site with ?src=pack', B.PACK_URL === 'https://rerum-svg.github.io/sub-ready/?src=pack');
+check(g, 'footer: pack URL is the site with ?src=pack', B.PACK_URL === 'https://getsubready.com/?src=pack');
 check(g, 'footer: emergency pack ends with the line and a QR', lastSheet(fEm).indexOf(FOOT) > -1 && /class="made-with"><svg class="qr"/.test(lastSheet(fEm)));
 check(g, 'footer: day pack ends with it too', lastSheet(fDay).indexOf(FOOT) > -1);
 const noteSec = fDay.split('<section class="sheet daynote"')[1].split('</section>')[0];

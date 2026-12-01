@@ -465,7 +465,7 @@
   }
   // One small line at the end of every printed pack and end-of-day note. Plain text + a QR drawn on this device.
   // ?src=pack is a fixed label only: nothing reads or counts it, and it carries no class or student data.
-  var PACK_URL = 'https://rerum-svg.github.io/sub-ready/?src=pack';
+  var PACK_URL = 'https://getsubready.com/?src=pack';
   function madeWithHTML() {
     return '<p class="made-with">' + qrSVG(PACK_URL, 'QR code: Sub-Ready website') + '<span>Made with Sub-Ready (free) \u00b7 ' + esc(PACK_URL) + '</span></p>';
   }
