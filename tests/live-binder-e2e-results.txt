@@ -2,7 +2,7 @@ PASS binder page loads (HTTP 200)
 PASS day 0: labeled "Free trial · 14 days left" -- Free trial · 14 days left
 PASS day 0: trial start saved in this browser
 PASS says it is saved only in this browser
-PASS trial note: 14 days, nothing deleted, export always works, $5/month -- Your 14-day free trial started in this browser and runs until December 14, 2026. After that, everything you saved stays here and you can always export it; editing and printing need the Teacher plan ($
+PASS trial note: 14 days, nothing deleted, export always works, $5/month -- Your 14-day free trial started in this browser and runs until December 15, 2026. After that, everything you saved stays here and you can always export it; editing and printing need the Teacher plan ($
 PASS day 0: subscribe offered but PayPal not loaded
 PASS default contact roles offered
 PASS after reload: status says loaded -- Loaded from this browser
@@ -150,11 +150,13 @@ Student11
 Student12
 Student13
 S
-PASS hand-off: a chart-only name never reaches the AI prompt
-PASS new features: no requests to any other server
-PASS compare page loads (HTTP 200)
-PASS compare page: 6 rows
-PASS compare page: 5 source links
-PASS mobile: no horizontal overflow
-PASS no requests to any other server
-PASS no JS errors
+PASS hand-off: a cha
+PASS hand-off: a chart-only name never reaches the AI prompt 
+PASS new features: no requests to any other server 
+PASS compare page loads (HTTP 200) 
+PASS compare page: 6 rows 
+PASS compare page: 5 source links 
+PASS mobile: no horizontal overflow 
+PASS no requests to any other server 
+PASS no JS errors 
+133 passed, 0 failed
