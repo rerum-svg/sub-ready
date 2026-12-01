@@ -1,6 +1,6 @@
 # Class binder test results
 
-Run: 2026-11-27T12:08:08.771Z (UTC)  
+Run: 2026-12-01T02:34:29.204Z (UTC)  
 Command: `node tests/run-binder-tests.js`  
 **211 passed, 0 failed** (211 checks)
 

@@ -68,6 +68,16 @@ check('whats new', 'the one-day tool links to what\u2019s new', /building-note[^
 check('whats new', 'pricing shown honestly: both plans configured, $5 and $49', /TEACHER_PLAN_ID: 'P-/.test(read('js/config.js')) && /BUILDING_PLAN_ID: 'P-/.test(read('js/config.js')) && /\$5\/month/.test(html['index.html']) && /\$49\/month/.test(html['index.html']));
 check('whats new', 'no fake urgency anywhere', !/limited time|only \d+ left|hurry|act now|spots left/i.test(allHtml));
 
+// ---------- emergency plan on file (write it while you're well) ----------
+const onfile = (html['index.html'].split('id="onfile"')[1] || '').split('</section>')[0];
+check('onfile', 'landing has the emergency-plan-on-file section, hidden in print', /id="onfile" class="wrap onfile no-print"/.test(html['index.html']) && onfile.length > 0);
+check('onfile', 'it sits before "How it works"', html['index.html'].indexOf('id="onfile"') < html['index.html'].indexOf('id="how"'));
+check('onfile', 'lists the 6 folder items the binder really keeps', (onfile.match(/<li>/g) || []).length === 6 && /[Ss]eating chart/.test(onfile) && /[Aa]ny-day lessons/.test(onfile) && /end-of-day note/.test(onfile) && /go-to adult/.test(onfile));
+check('onfile', 'main button opens the binder with a fixed ?src=onfile label', /href="binder.html\?src=onfile"[^>]*>Build my emergency plan</.test(onfile) || /id="onfileBinder" href="binder.html\?src=onfile">Build my emergency plan</.test(onfile));
+check('onfile', 'second button goes to the free one-day tool', /href="#tool">Or fix tomorrow&rsquo;s plan, free</.test(onfile));
+check('onfile', 'no stats, quotes from people, prices or urgency', !/\d+\s*%|\d+\s*(teachers|users|schools)\b|\$\d|&ldquo;|testimonial|hurry|act now|limited time/i.test(onfile));
+check('onfile', 'states the trial terms the binder actually uses (14 days, no card, no account)', /Free for 14 days, no card, no account/.test(onfile) && /TRIAL_DAYS:\s*14/.test(read('js/config.js')));
+
 let md = '# Design test results\n\nCommand: `node tests/run-design-tests.js`  \n**' + pass + ' passed, ' + fail + ' failed**\n\n| Group | Check | Result |\n|---|---|---|\n';
 rows.forEach(r => { md += '| ' + r[0] + ' | ' + r[1].replace(/\|/g, '/') + ' | ' + (r[2] ? 'PASS' : '**FAIL**') + ' |\n'; });
 fs.writeFileSync(path.join(__dirname, 'DESIGN-RESULTS.md'), md);

@@ -33,6 +33,12 @@ with sync_playwright() as p:
     ok('hero: new headline', 'Your sub can\u2019t ask what \u201cthe blue bin\u201d means.' in pg.text_content('.hero h1'), pg.text_content('.hero h1'))
     ok('hero: primary button goes to the tool', pg.text_content('#heroFind') == 'Find the gaps in my plan' and pg.get_attribute('#heroFind', 'href') == '#tool')
     ok('hero: secondary button goes to the binder', pg.text_content('#heroBinder') == 'Set up my class binder' and pg.get_attribute('#heroBinder', 'href') == 'binder.html')
+    ok('onfile: emergency-plan section visible with 6 folder items', pg.locator('#onfile').is_visible() and pg.locator('#onfile .onfile-list li').count() == 6)
+    pg.locator('#onfile').screenshot(path=str(screens / (prefix + 'onfile-section.png')))
+    ok('onfile: button opens the binder (?src=onfile)', pg.get_attribute('#onfileBinder', 'href') == 'binder.html?src=onfile' and pg.text_content('#onfileBinder') == 'Build my emergency plan')
+    with pg.expect_navigation(): pg.click('#onfileBinder')
+    ok('onfile: binder page loads from the section button', '/binder.html?src=onfile' in pg.url and pg.locator('#app').count() == 1, pg.url)
+    pg.goto(base, wait_until='networkidle')
     ok('pricing: Teacher and Building subscribe buttons shown', pg.locator('#plans [data-subscribe=teacher]').count() == 1 and pg.locator('#plans [data-subscribe=building]').count() == 1)
     ok('pricing: PayPal SDK not loaded on page load', pg.locator('script[src*="paypal.com"]').count() == 0 and not [u for u in reqs if 'paypal.com' in u])
     # Empty input validation

@@ -1,7 +1,7 @@
 # Design test results
 
 Command: `node tests/run-design-tests.js`  
-**37 passed, 0 failed**
+**44 passed, 0 failed**
 
 | Group | Check | Result |
 |---|---|---|
@@ -42,3 +42,10 @@ Command: `node tests/run-design-tests.js`
 | whats new | binder.html: no dates, user counts or testimonials | PASS |
 | whats new | pricing shown honestly: both plans configured, $5 and $49 | PASS |
 | whats new | no fake urgency anywhere | PASS |
+| onfile | landing has the emergency-plan-on-file section, hidden in print | PASS |
+| onfile | it sits before "How it works" | PASS |
+| onfile | lists the 6 folder items the binder really keeps | PASS |
+| onfile | main button opens the binder with a fixed ?src=onfile label | PASS |
+| onfile | second button goes to the free one-day tool | PASS |
+| onfile | no stats, quotes from people, prices or urgency | PASS |
+| onfile | states the trial terms the binder actually uses (14 days, no card, no account) | PASS |

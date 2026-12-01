@@ -2,7 +2,7 @@ PASS binder page loads (HTTP 200)
 PASS day 0: labeled "Free trial · 14 days left" -- Free trial · 14 days left
 PASS day 0: trial start saved in this browser
 PASS says it is saved only in this browser
-PASS trial note: 14 days, nothing deleted, export always works, $5/month -- Your 14-day free trial started in this browser and runs until December 11, 2026. After that, everything you saved stays here and you can always export it; editing and printing need the Teacher plan ($
+PASS trial note: 14 days, nothing deleted, export always works, $5/month -- Your 14-day free trial started in this browser and runs until December 14, 2026. After that, everything you saved stays here and you can always export it; editing and printing need the Teacher plan ($
 PASS day 0: subscribe offered but PayPal not loaded
 PASS default contact roles offered
 PASS after reload: status says loaded -- Loaded from this browser

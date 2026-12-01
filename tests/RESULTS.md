@@ -1,6 +1,6 @@
 # Sub-Ready test results
 
-Run: 2026-11-27T12:08:08.827Z (UTC)  
+Run: 2026-12-01T02:34:29.036Z (UTC)  
 Command: `node tests/run-tests.js`  
 **155 passed, 0 failed** (155 checks)
 

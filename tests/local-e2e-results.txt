@@ -3,6 +3,9 @@ PASS device AI status shown -- available (first use downloads the model)
 PASS hero: new headline -- Your sub can’t ask what “the blue bin” means.
 PASS hero: primary button goes to the tool
 PASS hero: secondary button goes to the binder
+PASS onfile: emergency-plan section visible with 6 folder items
+PASS onfile: button opens the binder (?src=onfile)
+PASS onfile: binder page loads from the section button -- http://127.0.0.1:8765/binder.html?src=onfile
 PASS pricing: Teacher and Building subscribe buttons shown
 PASS pricing: PayPal SDK not loaded on page load
 PASS empty input shows error -- Paste your plan first — even rough notes are fine.
