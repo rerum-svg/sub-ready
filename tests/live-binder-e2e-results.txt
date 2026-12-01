@@ -28,7 +28,7 @@ PASS print PDF: page 6 is the end-of-day note
 PASS print PDF: last page is the emergency sheet
 PASS print PDF: pack ends with "Made with Sub-Ready (free)" + pack URL
 PASS print PDF: end-of-day note has the footer too
-PASS print footer QR scans to https://rerum-svg.github.io/sub-ready/?src=pack -- https://rerum-svg.github.io/sub-ready/?src=pack
+PASS print footer QR scans to https://getsubready.com/?src=pack -- https://getsubready.com/?src=pack
 PASS print PDF: no editor text leaked
 PASS day plan: unticked period left out (6 sheets) -- 6
 PASS day plan: today’s lesson used
@@ -150,13 +150,11 @@ Student11
 Student12
 Student13
 S
-PASS hand-off: a cha
-PASS hand-off: a chart-only name never reaches the AI prompt 
-PASS new features: no requests to any other server 
-PASS compare page loads (HTTP 200) 
-PASS compare page: 6 rows 
-PASS compare page: 5 source links 
-PASS mobile: no horizontal overflow 
-PASS no requests to any other server 
-PASS no JS errors 
-133 passed, 0 failed
+PASS hand-off: a chart-only name never reaches the AI prompt
+PASS new features: no requests to any other server
+PASS compare page loads (HTTP 200)
+PASS compare page: 6 rows
+PASS compare page: 5 source links
+PASS mobile: no horizontal overflow
+PASS no requests to any other server
+PASS no JS errors
