@@ -207,7 +207,7 @@ with sync_playwright() as p:
         p_.on('request', lambda r: reqs.append(r.url))
         p_.goto(base + 'binder.html', wait_until='networkidle')
         if seed:
-            p_.evaluate("([fix, start, days]) => { localStorage.setItem('subready.binder.v1', JSON.stringify(fix)); localStorage.setItem('subready.trialStart', String(start)); if (days != null) localStorage.setItem('subready.trialDays', String(days)); }", [FIX, int(time.time() * 1000) - days_ago, trial_days])
+            p_.evaluate("([fix, start, days]) => { localStorage.setItem('subready.binder.v1', JSON.stringify(fix)); localStorage.setItem('subready.trialStart', String(start)); if (days != null) localStorage.setItem('subready.trialDays', String(days)); else localStorage.removeItem('subready.trialDays'); }", [FIX, int(time.time() * 1000) - days_ago, trial_days])
             p_.reload(wait_until='networkidle')
         return c, p_, reqs
     def pp_reqs(reqs): return [u for u in reqs if 'paypal.com' in u or 'paypalobjects.com' in u]
