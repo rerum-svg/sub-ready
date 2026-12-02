@@ -1,8 +1,8 @@
 # Sub-Ready test results
 
-Run: 2026-12-01T23:51:22.362Z (UTC)  
+Run: 2026-12-02T12:53:49.347Z (UTC)  
 Command: `node tests/run-tests.js`  
-**155 passed, 0 failed** (155 checks)
+**180 passed, 0 failed** (180 checks)
 
 Canned AI replies imitate real chatbot output: prose around fences, trailing commas, unquoted keys, single quotes, a truncated reply, altered name tokens, out-of-order and end-before-start times, and one invented line ("pizza party") that the grounding check should flag.
 
@@ -106,6 +106,11 @@ Canned AI replies imitate real chatbot output: prose around fences, trailing com
 | Group | Check | Result | Detail |
 |---|---|---|---|
 | elem-2nd | pipeline runs without throwing | PASS |  |
+| elem-2nd | text: every schedule block and step is in the copied text | PASS |  |
+| elem-2nd | text: has every section heading | PASS |  |
+| elem-2nd | text: no HTML tags or entities | PASS |  |
+| elem-2nd | text: links to https://getsubready.com/ | PASS |  |
+| elem-2nd | text: unverified lines carry [check] | PASS |  |
 | elem-2nd | no student names in AI prompts | PASS |  |
 | elem-2nd | all expected names detected/listed | PASS | Maya L., Will R., Jaylen |
 | elem-2nd | gap reply parsed (or partial reply recovered) | PASS |  |
@@ -124,6 +129,11 @@ Canned AI replies imitate real chatbot output: prose around fences, trailing com
 | elem-2nd | timed blocks are in chronological order | PASS |  |
 | elem-2nd | no-AI basic fallback also renders | PASS |  |
 | ms-math | pipeline runs without throwing | PASS |  |
+| ms-math | text: every schedule block and step is in the copied text | PASS |  |
+| ms-math | text: has every section heading | PASS |  |
+| ms-math | text: no HTML tags or entities | PASS |  |
+| ms-math | text: links to https://getsubready.com/ | PASS |  |
+| ms-math | text: unverified lines carry [check] | PASS |  |
 | ms-math | no student names in AI prompts | PASS |  |
 | ms-math | all expected names detected/listed | PASS | Grace S, Destiny M |
 | ms-math | gap reply parsed (or partial reply recovered) | PASS |  |
@@ -144,6 +154,11 @@ Canned AI replies imitate real chatbot output: prose around fences, trailing com
 | ms-math | missing times filled from bell schedule | PASS |  |
 | ms-math | no-AI basic fallback also renders | PASS |  |
 | hs-english | pipeline runs without throwing | PASS |  |
+| hs-english | text: every schedule block and step is in the copied text | PASS |  |
+| hs-english | text: has every section heading | PASS |  |
+| hs-english | text: no HTML tags or entities | PASS |  |
+| hs-english | text: links to https://getsubready.com/ | PASS |  |
+| hs-english | text: unverified lines carry [check] | PASS |  |
 | hs-english | no student names in AI prompts | PASS |  |
 | hs-english | all expected names detected/listed | PASS | May B., Hunter J., May |
 | hs-english | gap reply parsed (or partial reply recovered) | PASS |  |
@@ -164,6 +179,11 @@ Canned AI replies imitate real chatbot output: prose around fences, trailing com
 | hs-english | timed blocks are in chronological order | PASS |  |
 | hs-english | no-AI basic fallback also renders | PASS |  |
 | k-halfday | pipeline runs without throwing | PASS |  |
+| k-halfday | text: every schedule block and step is in the copied text | PASS |  |
+| k-halfday | text: has every section heading | PASS |  |
+| k-halfday | text: no HTML tags or entities | PASS |  |
+| k-halfday | text: links to https://getsubready.com/ | PASS |  |
+| k-halfday | text: unverified lines carry [check] | PASS |  |
 | k-halfday | no student names in AI prompts | PASS |  |
 | k-halfday | all expected names detected/listed | PASS | Jaylen, Ava T., Noah |
 | k-halfday | gap reply parsed (or partial reply recovered) | PASS |  |
@@ -182,6 +202,11 @@ Canned AI replies imitate real chatbot output: prose around fences, trailing com
 | k-halfday | timed blocks are in chronological order | PASS |  |
 | k-halfday | no-AI basic fallback also renders | PASS |  |
 | hs-chem-split | pipeline runs without throwing | PASS |  |
+| hs-chem-split | text: every schedule block and step is in the copied text | PASS |  |
+| hs-chem-split | text: has every section heading | PASS |  |
+| hs-chem-split | text: no HTML tags or entities | PASS |  |
+| hs-chem-split | text: links to https://getsubready.com/ | PASS |  |
+| hs-chem-split | text: unverified lines carry [check] | PASS |  |
 | hs-chem-split | no student names in AI prompts | PASS |  |
 | hs-chem-split | all expected names detected/listed | PASS | Art, Will |
 | hs-chem-split | gap reply parsed (or partial reply recovered) | PASS |  |

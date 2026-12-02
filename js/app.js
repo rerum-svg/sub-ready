@@ -222,10 +222,20 @@
     var model = C.normalizeScript(obj, { plan: m.plan, classInfo: m.info, qa: state.qa });
     model = C.unmaskDeep(model, state.nameMap);
     $('output').innerHTML = C.renderScriptHTML(model, { date: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) });
+    state.lastText = C.scriptToText(model, { date: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) });
     $('outputActions').hidden = false;
     $('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('printBtn').addEventListener('click', function () { window.print(); });
+  $('copyTextBtn').addEventListener('click', function () {
+    var t = state.lastText || '', st = $('copyTextStatus');
+    var done = function () { st.textContent = 'Copied. Paste it into a text or email to the office or your sub.'; };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { st.textContent = 'Copy didn\u2019t work here. Use Print / save as PDF instead.'; } document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  });
   $('startOver').addEventListener('click', function () {
     if (!confirm('Clear this plan and start over? (Nothing is saved anywhere.)')) return;
     location.hash = 'tool'; location.reload();

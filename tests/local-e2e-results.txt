@@ -18,6 +18,7 @@ PASS elem-2nd: no tokens left
 PASS elem-2nd: right name in right place: Will R.'s group goes first
 PASS elem-2nd: right name in right place: Maya L.: Line leader
 PASS elem-2nd: right name in right place: Will R.: Knows where everything is
+PASS elem-2nd: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS ms-math: gap prompt has no student names
 PASS ms-math: 5-8 questions in UI -- 6
 PASS ms-math: script prompt has no student names
@@ -25,6 +26,7 @@ PASS ms-math: names restored in output
 PASS ms-math: no tokens left
 PASS ms-math: right name in right place: chatty; Grace S sits up front
 PASS ms-math: right name in right place: Destiny M: Can pass out chromebooks
+PASS ms-math: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS hs-english: gap prompt has no student names
 PASS hs-english: 5-8 questions in UI -- 8
 PASS hs-english: script prompt has no student names
@@ -33,6 +35,7 @@ PASS hs-english: no tokens left
 PASS hs-english: right name in right place: May B. leads group 2
 PASS hs-english: right name in right place: May B.: Group 2 leader
 PASS hs-english: right name in right place: Hunter J.: Tech help
+PASS hs-english: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS k-halfday: gap prompt has no student names
 PASS k-halfday: 5-8 questions in UI -- 8
 PASS k-halfday: script prompt has no student names
@@ -40,12 +43,14 @@ PASS k-halfday: names restored in output
 PASS k-halfday: no tokens left
 PASS k-halfday: right name in right place: Jaylen sits next to you
 PASS k-halfday: right name in right place: Ava T. has an EpiPen
+PASS k-halfday: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS hs-chem-split: gap prompt has no student names
 PASS hs-chem-split: 5-8 questions in UI -- 8
 PASS hs-chem-split: script prompt has no student names
 PASS hs-chem-split: names restored in output
 PASS hs-chem-split: no tokens left
 PASS hs-chem-split: right name in right place: Art and Will cannot sit together
+PASS hs-chem-split: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS malformed AI reply shows friendly error -- Couldn’t find the plan data in that reply. Ask the chatbot: "Please resend only the JSON in a ```json block."
 PASS no-AI mode produces a script
 PASS ms-math: gap prompt has no student names
@@ -55,5 +60,6 @@ PASS ms-math: names restored in output
 PASS ms-math: no tokens left
 PASS ms-math: right name in right place: chatty; Grace S sits up front
 PASS ms-math: right name in right place: Destiny M: Can pass out chromebooks
+PASS ms-math: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS one-day tool: no requests to any other server (nothing clicked Subscribe)
 PASS no JS errors

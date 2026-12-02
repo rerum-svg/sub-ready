@@ -701,6 +701,38 @@
     return h.join('');
   }
 
+
+  // ---------- plain text (to text or email the plan to the office or the sub) ----------
+  function scriptToText(model, opts) {
+    opts = opts || {};
+    var L = [];
+    function mark(x) { return x.unverified ? ' [check]' : ''; }
+    L.push(clean(model.title).toUpperCase());
+    if (opts.date) L.push(clean(opts.date));
+    L.push('');
+    L.push('Welcome, and thank you for covering this class. Follow the steps in order. Anything marked "Not provided" wasn\u2019t in my notes \u2014 please ask the office.');
+    L.push('');
+    L.push('SCHEDULE');
+    model.schedule.forEach(function (b) {
+      var time = b.start != null ? fmtTime(b.start) + (b.end != null ? '\u2013' + fmtTime(b.end) : '') : TIME_PLACEHOLDER;
+      L.push(time + '  ' + clean(b.block));
+      b.steps.forEach(function (st, i) { L.push('   ' + (i + 1) + '. ' + clean(st.text) + mark(st)); });
+    });
+    function sec(title, items, fmt) {
+      L.push(''); L.push(title);
+      items.forEach(function (x) { L.push('- ' + fmt(x)); });
+    }
+    sec('WHERE THINGS ARE', model.where, function (w) { return clean(w.item) + ': ' + clean(w.location) + mark(w); });
+    sec('ROUTINES', model.routines, function (x) { return clean(x.text) + mark(x); });
+    sec('STUDENTS WHO CAN HELP', model.helpers, function (x) { return (x.student ? clean(x.student) + ': ' : '') + clean(x.how); });
+    sec('EMERGENCY & PROCEDURES', model.emergency, function (x) { return clean(x.text) + mark(x); });
+    sec('BEFORE YOU LEAVE', model.leave_done, function (x) { return clean(x.text) + mark(x); });
+    if (model.missing && model.missing.length) sec('NOT PROVIDED \u2014 ASK THE OFFICE', model.missing.map(function (m) { return { text: m }; }), function (x) { return clean(x.text); });
+    L.push('');
+    L.push('Made with Sub-Ready (free): https://getsubready.com/?src=text');
+    return L.join('\n');
+  }
+
   // ---------- input validation ----------
   function validateInput(plan) {
     var p = String(plan || '').trim();
@@ -719,7 +751,7 @@
     lintPlan: lintPlan, finalizeQuestions: finalizeQuestions,
     buildGapPrompt: buildGapPrompt, buildScriptPrompt: buildScriptPrompt,
     extractJSON: extractJSON, normalizeGaps: normalizeGaps, normalizeScript: normalizeScript,
-    scriptWithoutAI: scriptWithoutAI, renderScriptHTML: renderScriptHTML, validateInput: validateInput,
+    scriptWithoutAI: scriptWithoutAI, renderScriptHTML: renderScriptHTML, scriptToText: scriptToText, validateInput: validateInput,
     sigWords: sigWords
   };
 });

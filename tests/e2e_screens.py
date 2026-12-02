@@ -20,7 +20,8 @@ def ok(name, cond, detail=''):
 with sync_playwright() as p:
     b = p.chromium.launch()
     errors = []
-    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, permissions=['clipboard-read', 'clipboard-write'])
+    pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
     reqs = []
@@ -74,6 +75,9 @@ with sync_playwright() as p:
         flat = ' '.join(txt.split())
         for a in s['expect'].get('assoc', []):
             ok(s['id'] + ': right name in right place: ' + a, a in flat)
+        pg.click('#copyTextBtn'); pg.wait_for_function("document.getElementById('copyTextStatus').textContent.length > 0")
+        clip = pg.evaluate('navigator.clipboard.readText()')
+        ok(s['id'] + ': copy as text: plain plan with names and getsubready link', 'SCHEDULE' in clip and 'getsubready.com/?src=text' in clip and '<' not in clip and 'STUDENT_' not in clip and all(x in clip for x in s['expect']['names'] if x in s['plan'] + s['info'].get('helpers', '')), pg.text_content('#copyTextStatus'))
         if shot:
             pg.locator('#output').screenshot(path=str(screens / (prefix + 'output-' + s['id'] + '.png')))
         return txt

@@ -42,6 +42,16 @@ samples.forEach(s => {
   let r;
   try { r = pipeline(s); } catch (e) { check(g, 'pipeline runs without throwing', false, e.stack); return; }
   check(g, 'pipeline runs without throwing', true);
+  // Copy-as-text: same content as the printed plan, plain text, with the getsubready link.
+  {
+    const txt = C.scriptToText(r.model, { date: 'Test day' });
+    const btxt = C.scriptToText(r.basic, {});
+    check(g, 'text: every schedule block and step is in the copied text', r.model.schedule.every(b => txt.includes(b.block.replace(/\s+/g, ' ').trim()) && b.steps.every(st => txt.includes(st.text.replace(/\s+/g, ' ').trim()))));
+    check(g, 'text: has every section heading', ['SCHEDULE', 'WHERE THINGS ARE', 'ROUTINES', 'STUDENTS WHO CAN HELP', 'EMERGENCY & PROCEDURES', 'BEFORE YOU LEAVE'].every(h => txt.includes(h)));
+    check(g, 'text: no HTML tags or entities', !/<[a-z\/][^>]*>|&(amp|lt|gt|quot);/i.test(txt) && !/<[a-z\/][^>]*>/i.test(btxt));
+    check(g, 'text: links to https://getsubready.com/', txt.includes('https://getsubready.com/?src=text') && btxt.includes('https://getsubready.com/?src=text'));
+    check(g, 'text: unverified lines carry [check]', (C.renderScriptHTML(r.model).includes('class="unv"')) === txt.includes('[check]'));
+  }
   // Privacy: no raw student name may reach either prompt.
   const leaks = s.expect.names.filter(n => {
     const re = new RegExp('(^|[^A-Za-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])');
