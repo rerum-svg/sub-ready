@@ -112,7 +112,7 @@ Events: `visit` (once per tab session), `page-<name>`, `src-<label>` (labels on 
 
 ## Legal pages
 
-`privacy.html`, `terms.html`, `refunds.html` (linked from every footer), `404.html`. The refund policy (full refund if asked within 7 days of the first charge) is a proposal that needs the owner's approval. There is no private contact address yet, so contact and refund requests go through the request page (public GitHub issues).
+`privacy.html`, `terms.html`, `refunds.html` (linked from every footer), `404.html`. Support and refunds go to contact@getsubready.com. The request page and GitHub issues are for public feature requests only. The refund policy (full refund if asked within 7 days of the first charge) is a proposal that needs the owner's approval.
 
 ## Tests
 

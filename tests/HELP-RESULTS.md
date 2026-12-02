@@ -8,7 +8,7 @@
 | faq | every entry has id, question, answer and keywords | PASS |  |
 | faq | ids are unique | PASS |  |
 | faq | the trial length is not hardcoded in any answer text | PASS |  |
-| faq | every link points at a page or anchor that exists | PASS |  |
+| faq | every link points at a page or anchor that exists, or is the contact mailto | PASS |  |
 | faq | answers promise no refunds, guarantees or certifications | PASS |  |
 | answers | "What is Sub-Ready?" -> what-is | PASS |  |
 | answers | "what does this site do" -> what-is | PASS |  |
@@ -154,8 +154,8 @@
 | facts | tokens: [STUDENT_1] placeholders on device | PASS |  |
 | facts | on-device AI: Chrome 148, 22 GB, not Android or iOS, dated | PASS |  |
 | facts | browsers: honest that only Chromium was tested | PASS |  |
-| facts | refund: states the 7-day policy, same as the refund page, and says Met cannot process it | PASS |  |
-| facts | contact: admits no support email is published | PASS |  |
+| facts | refund: states the 7-day policy, asks by email for the first-charge date and subscription ID, never card details | PASS |  |
+| facts | contact: gives contact@getsubready.com for support and refunds, and the request page only for features | PASS |  |
 | facts | compliance: no FERPA claim | PASS |  |
 | facts | request: "usually within a few days" and "cannot promise every request" | PASS |  |
 | facts | request: says a free GitHub account is needed and it is public | PASS |  |
@@ -172,7 +172,7 @@
 | unknown | "what time does the sun set" -> says it does not know | PASS | got unknown |
 | unknown | "explain quantum physics" -> says it does not know | PASS | got unknown |
 | unknown | "do you speak Klingon" -> says it does not know | PASS | got unknown |
-| unknown | the unknown reply points to the request page and warns it is public | PASS |  |
+| unknown | the unknown reply points to contact@ for questions and the request page for features, and warns issues are public | PASS |  |
 | unknown | the unknown reply does not invent anything (no numbers, no prices) | PASS |  |
 | unknown | empty or punctuation-only input is handled | PASS |  |
 | unknown | no discount or promo codes are ever offered | PASS |  |

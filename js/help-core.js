@@ -9,6 +9,7 @@
   'use strict';
 
   var REQ = { text: 'Request a feature', href: 'request.html' };
+  var CONTACT = { text: 'contact@getsubready.com', href: 'mailto:contact@getsubready.com' };
   var PRICING = { text: 'Pricing', href: 'index.html#pricing' };
   var BINDER = { text: 'Class binder', href: 'binder.html' };
   var TOOL = { text: 'One-day tool', href: 'index.html#tool' };
@@ -60,8 +61,8 @@
       a: 'On the pricing section, open "Restore on another device" and paste your PayPal subscription ID (it starts with I-). That unlocks the binder in that browser. Honest limit: there is no server, so Sub-Ready does not check the ID with PayPal; it trusts you. Your binder data does not move by itself, so use Export on one device and Import on the other.',
       keys: ['restore', 'another device', 'other device', 'new computer', 'other computer', 'my other computer', 'new laptop', 'second device', 'switch device', 'paste id', 'paste my id', 'subscription id', 'lost id', 'lost my id', 'reinstall', 'home and school', 'multiple computers', 'sync', 'sync devices', 'different computer'], links: [PRICING] },
     { id: 'refund', q: 'Can I get a refund?',
-      a: 'The refund policy: if you ask within 7 days of your first charge, that charge is refunded in full. After that, renewals are not refunded, but you can cancel in PayPal any time to stop future charges. A charge made by mistake, such as a duplicate, will be fixed. To ask, use the request page and write Refund request with the date of your first charge. It creates a public GitHub issue, so do not put your name, payment details or subscription ID in it. I cannot process a refund myself. PayPal also has its own dispute process.',
-      keys: ['refund', 'money back', 'charged by mistake', 'charged twice', 'double charged', 'wrong charge', 'dispute', 'guarantee', 'warranty', 'chargeback', 'reimburse', 'overcharged'], links: [{ text: 'Refunds & cancellation', href: 'refunds.html' }, REQ] },
+      a: 'The refund policy: if you ask within 7 days of your first charge, that charge is refunded in full. After that, renewals are not refunded, but you can cancel in PayPal any time to stop future charges. A charge made by mistake, such as a duplicate, will be fixed. To ask, email contact@getsubready.com with the date of your first charge and your PayPal subscription ID (it starts with I-). Do not send card details. I cannot process a refund myself. PayPal also has its own dispute process.',
+      keys: ['refund', 'money back', 'charged by mistake', 'charged twice', 'double charged', 'wrong charge', 'dispute', 'guarantee', 'warranty', 'chargeback', 'reimburse', 'overcharged'], links: [{ text: 'Refunds & cancellation', href: 'refunds.html' }, CONTACT] },
     { id: 'privacy', q: 'Is my data private?',
       a: 'Sub-Ready is a static web page with no server, no account and no database, so nothing you type is uploaded. Your binder is saved in your own browser. Three things are outside that: Sub-Ready adds anonymous +1 counts (a page opened, a button clicked) to a free counting service, with no personal data and nothing you typed; if you subscribe, checkout runs on PayPal; and if you use copy-paste AI mode, you paste a prompt into a chatbot you choose, under that chatbot\'s own rules. Like any website, the host can see ordinary page requests.',
       keys: ['privacy', 'private', 'safe', 'secure', 'security', 'confidential', 'is my data safe', 'who can see', 'uploaded', 'upload', 'sent anywhere', 'share my data', 'data', 'sell my data', 'gdpr', 'collect', 'personal information', 'trust', 'student data', 'student information', 'is it safe for students', 'server', 'servers'], links: [PRIVACY] },
@@ -159,11 +160,11 @@
       a: 'Yes. Use the request page: tell us what you need and why. We aim to build requests for teachers and usually deliver within a few days, but we cannot promise every request. A request opens a prefilled public GitHub issue (you need a free GitHub account to submit it), so do not include student names or personal details.',
       keys: ['request', 'feature request', 'suggest', 'suggestion', 'enhancement', 'can you add', 'could you add', 'wish', 'i want', 'i need', 'missing feature', 'idea', 'improve', 'improvement', 'build for me', 'custom', 'feedback', 'wishlist', 'add a feature', 'please add', 'would be nice'], links: [REQ] },
     { id: 'contact', q: 'How do I contact you or get support?',
-      a: 'There is no support email or phone line published on this site, and I will not guess one. The way to reach us is the request page, which opens a prefilled public GitHub issue (a free GitHub account is needed). Because issues are public, do not include student names, payment details or personal information.',
-      keys: ['contact', 'support', 'help', 'email', 'phone number', 'human', 'customer service', 'customer support', 'reach', 'touch', 'in touch', 'report a bug', 'bug', 'problem', 'issue', 'complaint', 'owner', 'creator', 'who do i call', 'live chat', 'call'], links: [REQ] },
+      a: 'Email contact@getsubready.com for support, refunds and other questions. There is no phone line. For a feature request, use the request page, which opens a prefilled public GitHub issue (a free GitHub account is needed). Because those issues are public, do not include student names, payment details or personal information there.',
+      keys: ['contact', 'support', 'help', 'email', 'phone number', 'human', 'customer service', 'customer support', 'reach', 'touch', 'in touch', 'report a bug', 'bug', 'problem', 'issue', 'complaint', 'owner', 'creator', 'who do i call', 'live chat', 'call'], links: [CONTACT, REQ] },
     { id: 'who', q: 'Who makes Sub-Ready?',
-      a: 'Sub-Ready is a small, new tool that is actively being built and is operated by Rerum Solutions. The site does not publish more about the team, so I will not invent details. You can reach the builders through the request page.',
-      keys: ['who made', 'who built', 'who makes', 'who is behind', 'developer', 'company', 'founder', 'team behind', 'author', 'who runs'], links: [REQ] },
+      a: 'Sub-Ready is a small, new tool that is actively being built and is operated by Rerum Solutions. The site does not publish more about the team, so I will not invent details. You can reach the builders at contact@getsubready.com.',
+      keys: ['who made', 'who built', 'who makes', 'who is behind', 'developer', 'company', 'founder', 'team behind', 'author', 'who runs'], links: [CONTACT] },
     { id: 'met', q: 'Who is Met?',
       a: 'I am Met, Sub-Ready\'s help chat. The name comes from the Haitian Kreyòl word mèt, which means teacher. I run in your browser and answer from the facts written on this site. I do not send what you type anywhere, and I will say so when I do not know something.',
       keys: ['met', 'who are you', 'your name', 'what are you', 'are you a bot', 'are you human', 'are you ai', 'are you real', 'chatbot', 'who am i talking to', 'what is met', 'meaning of met', 'why met', 'name'], links: [] },
@@ -298,13 +299,13 @@
     return out;
   }
 
-  var UNKNOWN = 'I do not know the answer to that, and I would rather say so than guess. I only answer from what is written on this site. If you need something Sub-Ready does not do, or have a question I could not answer, tell us on the request page. It opens a public GitHub issue, so keep student names and personal details out of it.';
+  var UNKNOWN = 'I do not know the answer to that, and I would rather say so than guess. I only answer from what is written on this site. For a question I could not answer, email contact@getsubready.com. If you need something Sub-Ready does not do, tell us on the request page. Feature requests open a public GitHub issue, so keep student names and personal details out of it.';
 
   // answer(question, config) -> { known, id, question, answer, links, related: [{id, question}], score }
   function answer(question, cfg) {
     if (!index) build();
     var raw = String(question == null ? '' : question).trim();
-    var base = { known: false, id: 'unknown', question: raw, answer: UNKNOWN, links: [REQ], related: [], score: 0 };
+    var base = { known: false, id: 'unknown', question: raw, answer: UNKNOWN, links: [CONTACT, REQ], related: [], score: 0 };
     if (!raw) return base;
     for (var i = 0; i < SMALLTALK.length; i++) if (SMALLTALK[i].re.test(raw)) return SMALLTALK[i].id ? byId(SMALLTALK[i].id, cfg) : { known: true, id: 'smalltalk', question: raw, answer: SMALLTALK[i].a, links: [], related: [], score: 99 };
     var qt = tokens(raw), qj = qt.join(' ');

@@ -144,8 +144,8 @@ try:
     for name in PAGES:
         r = pg.goto(base + name, wait_until='networkidle')
         links = pg.eval_on_selector_all('footer a', 'els => els.map(e => e.getAttribute("href"))')
-        ok(name + ': loads (HTTP %s) and footer links Privacy, Terms, Refunds' % r.status, r.status == 200 and all(x in links for x in ['privacy.html', 'terms.html', 'refunds.html']), links)
-    for name, must in [('privacy.html', ['Abacus', 'Do Not Track', '?nostats=1']), ('terms.html', ['$5 per month', 'Manage automatic payments', 'not legal, medical']), ('refunds.html', ['within 7 days of your first charge', 'Manage automatic payments'])]:
+        ok(name + ': loads (HTTP %s) and footer links Privacy, Terms, Refunds, contact@ and Request a feature' % r.status, r.status == 200 and all(x in links for x in ['privacy.html', 'terms.html', 'refunds.html', 'mailto:contact@getsubready.com', 'request.html']), links)
+    for name, must in [('privacy.html', ['Abacus', 'Do Not Track', '?nostats=1']), ('terms.html', ['$5 per month', 'Manage automatic payments', 'not legal, medical']), ('refunds.html', ['within 7 days of your first charge', 'Manage automatic payments', 'contact@getsubready.com', 'Do not send card details'])]:
         pg.goto(base + name, wait_until='networkidle'); t = pg.text_content('main')
         ok(name + ': key text present on the rendered page', all(m in t for m in must))
     ctx.close()
