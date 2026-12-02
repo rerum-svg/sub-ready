@@ -19,7 +19,7 @@
   var P = window.SubReadyPlans;
   var pstate = P.readState(store);
   var acc = P.access(CFG, pstate);
-  if (acc.mode === 'trial' && !pstate.trialStart) { P.ensureTrialStart(store, Date.now(), CFG); pstate = P.readState(store); acc = P.access(CFG, pstate); }
+  if (acc.mode === 'trial' && !pstate.trialStart) { P.ensureTrialStart(store, Date.now(), CFG); window.SubReadyStats && window.SubReadyStats.count('trial_start'); pstate = P.readState(store); acc = P.access(CFG, pstate); }
   var locked = !acc.enabled;
   var LOCK_ALLOWED = ['exportBtn'];
 
@@ -358,6 +358,7 @@
 
   // ---------- packs ----------
   function showPack(model) {
+    window.SubReadyStats && window.SubReadyStats.count('binder_pack');
     $('pack').innerHTML = B.renderPackHTML(model);
     $('packTitle').textContent = model.mode === 'emergency' ? 'Emergency plan \u2014 print pack' : 'Today\u2019s print pack';
     var miss = model.missing.length;
@@ -374,7 +375,7 @@
     if (!ids.length) { alert('Tick at least one period.'); return; }
     showPack(B.buildPack(binder, { mode: 'day', date: $('dayDate').value, periods: ids, lessons: dayState.lessons }));
   });
-  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('printBtn').addEventListener('click', function () { window.SubReadyStats && window.SubReadyStats.count('print'); window.print(); });
 
   $('addLesson').addEventListener('click', function () {
     var title = $('lessonTitle').value.trim(), plan = $('lessonPlan').value.trim();

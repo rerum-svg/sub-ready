@@ -12,7 +12,7 @@
   var PRICING = { text: 'Pricing', href: 'index.html#pricing' };
   var BINDER = { text: 'Class binder', href: 'binder.html' };
   var TOOL = { text: 'One-day tool', href: 'index.html#tool' };
-  var PRIVACY = { text: 'Privacy, plainly', href: 'index.html#privacy' };
+  var PRIVACY = { text: 'Privacy, plainly', href: 'privacy.html' };
   var COMPARE = { text: 'Compare', href: 'compare.html' };
 
   // {TRIAL} = "3-day free trial" style phrase, {DAYS} = number text. Both come from config at answer time.
@@ -60,13 +60,13 @@
       a: 'On the pricing section, open "Restore on another device" and paste your PayPal subscription ID (it starts with I-). That unlocks the binder in that browser. Honest limit: there is no server, so Sub-Ready does not check the ID with PayPal; it trusts you. Your binder data does not move by itself, so use Export on one device and Import on the other.',
       keys: ['restore', 'another device', 'other device', 'new computer', 'other computer', 'my other computer', 'new laptop', 'second device', 'switch device', 'paste id', 'paste my id', 'subscription id', 'lost id', 'lost my id', 'reinstall', 'home and school', 'multiple computers', 'sync', 'sync devices', 'different computer'], links: [PRICING] },
     { id: 'refund', q: 'Can I get a refund?',
-      a: 'I cannot promise or process refunds, and this site does not publish a refund policy, so I will not make one up. Cancelling in PayPal stops future charges. If you think you were charged in error, PayPal has the payment record, so start there. You can also tell us on the request page, but it creates a public GitHub issue, so do not put payment details or your subscription ID in it.',
-      keys: ['refund', 'money back', 'charged by mistake', 'charged twice', 'double charged', 'wrong charge', 'dispute', 'guarantee', 'warranty', 'chargeback', 'reimburse', 'overcharged'], links: [REQ] },
+      a: 'The refund policy: if you ask within 7 days of your first charge, that charge is refunded in full. After that, renewals are not refunded, but you can cancel in PayPal any time to stop future charges. A charge made by mistake, such as a duplicate, will be fixed. To ask, use the request page and write Refund request with the date of your first charge. It creates a public GitHub issue, so do not put your name, payment details or subscription ID in it. I cannot process a refund myself. PayPal also has its own dispute process.',
+      keys: ['refund', 'money back', 'charged by mistake', 'charged twice', 'double charged', 'wrong charge', 'dispute', 'guarantee', 'warranty', 'chargeback', 'reimburse', 'overcharged'], links: [{ text: 'Refunds & cancellation', href: 'refunds.html' }, REQ] },
     { id: 'privacy', q: 'Is my data private?',
-      a: 'Sub-Ready is a static web page with no server, no account, no database and no analytics, so nothing you type is uploaded. Your binder is saved in your own browser. Two things are outside that: if you subscribe, checkout runs on PayPal; and if you use copy-paste AI mode, you paste a prompt into a chatbot you choose, under that chatbot\'s own rules. Like any website, the host can see ordinary page requests.',
+      a: 'Sub-Ready is a static web page with no server, no account and no database, so nothing you type is uploaded. Your binder is saved in your own browser. Three things are outside that: Sub-Ready adds anonymous +1 counts (a page opened, a button clicked) to a free counting service, with no personal data and nothing you typed; if you subscribe, checkout runs on PayPal; and if you use copy-paste AI mode, you paste a prompt into a chatbot you choose, under that chatbot\'s own rules. Like any website, the host can see ordinary page requests.',
       keys: ['privacy', 'private', 'safe', 'secure', 'security', 'confidential', 'is my data safe', 'who can see', 'uploaded', 'upload', 'sent anywhere', 'share my data', 'data', 'sell my data', 'gdpr', 'collect', 'personal information', 'trust', 'student data', 'student information', 'is it safe for students', 'server', 'servers'], links: [PRIVACY] },
     { id: 'tracking', q: 'Do you use analytics, cookies or tracking?',
-      a: 'No analytics, no tracking scripts and no ad scripts. Sub-Ready does not use accounts. Pages make no outside requests until you click Subscribe (then PayPal loads). Links such as ?src=pack are not read or counted. The browser storage Sub-Ready uses is for your own saved binder and plan status, not for tracking.',
+      a: 'No cookies, no tracking scripts, no ad scripts and no accounts. Sub-Ready does count anonymous events, such as a page being opened or a button clicked, with a small +1 request to a free counter service. The counts carry no personal data, no ID and nothing you typed, and a ?src= label such as ?src=pack is counted only as a label. Counting is skipped if your browser sends Do Not Track, and you can opt out by adding ?nostats=1 to any Sub-Ready address. PayPal loads only after you click Subscribe. The browser storage Sub-Ready uses is for your own saved binder and plan status, not for tracking.',
       keys: ['analytics', 'cookies', 'cookie', 'tracking', 'track', 'tracker', 'spy', 'google analytics', 'ads', 'advertising', 'telemetry', 'monitor', 'watching me', 'fingerprint', 'third party'], links: [PRIVACY] },
     { id: 'storage', q: 'Where is my information saved?',
       a: 'Only in your browser (localStorage on your own device). Nothing is saved on a Sub-Ready server because there is none. That means clearing your browser data deletes the binder unless you exported it, and a different browser or device starts empty until you Import. Use Export (.json) to keep a copy.',
@@ -162,7 +162,7 @@
       a: 'There is no support email or phone line published on this site, and I will not guess one. The way to reach us is the request page, which opens a prefilled public GitHub issue (a free GitHub account is needed). Because issues are public, do not include student names, payment details or personal information.',
       keys: ['contact', 'support', 'help', 'email', 'phone number', 'human', 'customer service', 'customer support', 'reach', 'touch', 'in touch', 'report a bug', 'bug', 'problem', 'issue', 'complaint', 'owner', 'creator', 'who do i call', 'live chat', 'call'], links: [REQ] },
     { id: 'who', q: 'Who makes Sub-Ready?',
-      a: 'Sub-Ready is a small, new tool that is actively being built. The site does not publish more about the team, so I will not invent details. You can reach the builders through the request page.',
+      a: 'Sub-Ready is a small, new tool that is actively being built and is operated by Rerum Solutions. The site does not publish more about the team, so I will not invent details. You can reach the builders through the request page.',
       keys: ['who made', 'who built', 'who makes', 'who is behind', 'developer', 'company', 'founder', 'team behind', 'author', 'who runs'], links: [REQ] },
     { id: 'met', q: 'Who is Met?',
       a: 'I am Met, Sub-Ready\'s help chat. The name comes from the Haitian Kreyòl word mèt, which means teacher. I run in your browser and answer from the facts written on this site. I do not send what you type anywhere, and I will say so when I do not know something.',
@@ -171,7 +171,7 @@
       a: 'No. Met runs entirely in your browser. What you type to me is matched against the answers already on this page. It is not sent to a server or an AI service, and it is not saved after you close or reload the page.',
       keys: ['does met send', 'do you store', 'do you save', 'chat history', 'is this chat private', 'do you record', 'are you recording', 'chat saved', 'chat private', 'what i type', 'my messages', 'are you listening', 'do you log'], links: [PRIVACY] },
     { id: 'users', q: 'How many teachers use Sub-Ready?',
-      a: 'I do not know, and I will not make up a number. Sub-Ready has no analytics and no accounts, so it does not count its users, and the site does not publish usage numbers. It is a new tool that is actively being built.',
+      a: 'I do not know, and I will not make up a number. Sub-Ready has no accounts, only anonymous page and button counts, and the site does not publish usage numbers. It is a new tool that is actively being built.',
       keys: ['how many teachers use', 'how many users', 'how many people use', 'user count', 'popular', 'customers', 'reviews', 'testimonials', 'who uses', 'schools using', 'number of users', 'ratings', 'is it widely used', 'how many schools'], links: [] },
     { id: 'speed', q: 'How fast do you build requested features?',
       a: 'We aim to build what teachers ask for and usually deliver within a few days, but we cannot promise every request or a date for any single one. Send yours on the request page.',

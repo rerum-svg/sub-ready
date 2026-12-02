@@ -50,7 +50,7 @@ check('print', 'the What\u2019s new box never prints', /\.whatsnew\{display:none
 
 // ---------- fast: nothing from outside ----------
 const allHtml = pages.map(p => html[p]).join('\n');
-check('fast', 'no outside stylesheets, scripts, fonts or CDNs', !/<(link|script)[^>]+(href|src)="(https?:)?\/\//i.test(allHtml) && !/url\(\s*['"]?(https?:)?\/\//i.test(css));
+check('fast', 'no outside stylesheets, scripts, fonts or CDNs', !/<(script)[^>]+src="(https?:)?\/\//i.test(allHtml) && !/<link[^>]+rel="(stylesheet|preload|prefetch)"[^>]*href="(https?:)?\/\//i.test(allHtml) && !/url\(\s*['"]?(https?:)?\/\//i.test(css));
 check('fast', 'each page has a viewport meta and theme colour', pages.every(p => /name="viewport"/.test(html[p]) && /name="theme-color"/.test(html[p])));
 check('fast', 'stylesheet stays small (< 40 KB)', css.length < 40000, String(css.length));
 

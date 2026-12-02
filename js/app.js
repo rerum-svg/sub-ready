@@ -224,10 +224,12 @@
     $('output').innerHTML = C.renderScriptHTML(model, { date: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) });
     state.lastText = C.scriptToText(model, { date: new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) });
     $('outputActions').hidden = false;
+    window.SubReadyStats && window.SubReadyStats.count('plan_built');
     $('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('printBtn').addEventListener('click', function () { window.SubReadyStats && window.SubReadyStats.count('print'); window.print(); });
   $('copyTextBtn').addEventListener('click', function () {
+    window.SubReadyStats && window.SubReadyStats.count('copy_text');
     var t = state.lastText || '', st = $('copyTextStatus');
     var done = function () { st.textContent = 'Copied. Paste it into a text or email to the office or your sub.'; };
     var fallback = function () {

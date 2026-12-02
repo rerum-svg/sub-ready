@@ -11,5 +11,10 @@ window.SUB_READY_CONFIG = {
   TEACHER_PLAN_ID: 'P-4HY43543H4125745JNMEW6UY',
   BUILDING_PLAN_ID: 'P-1TV20312FM9343509NMEXBEQ',
   TRIAL_ON: true,
-  TRIAL_DAYS: 3
+  TRIAL_DAYS: 3,
+  // Anonymous counters (see js/analytics.js and the Privacy page). false = no counting at all.
+  ANALYTICS_ON: true,
+  ANALYTICS_NS: 'getsubready-com',
+  // ?src= labels that get their own counter; any other label is counted as src-other.
+  ANALYTICS_SRC: ['pack', 'text', 'principal', 'onfile', 'x', 'reddit', 'facebook', 'producthunt', 'directory', 'school', 'friend']
 };

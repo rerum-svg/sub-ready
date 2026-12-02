@@ -188,7 +188,7 @@ with sync_playwright() as p:
     # ---------- Landing pricing ----------
     ok('landing: binder labeled 3-day free trial', '3-day free trial' in pg.text_content('#pro'))
     ok('landing: honest pricing, cancel anytime in PayPal', all(x in pg.text_content('#pro') for x in ['$5/month per teacher', '$49/month per school', 'Cancel anytime in PayPal']))
-    ok('landing: privacy says checkout runs on PayPal with no class or student data', 'checkout runs on PayPal' in pg.text_content('#privacy') and 'no class or student data' in pg.text_content('#privacy') and 'no analytics' in pg.text_content('#privacy'))
+    ok('landing: privacy says checkout runs on PayPal with no class or student data', 'checkout runs on PayPal' in pg.text_content('#privacy') and 'no class or student data' in pg.text_content('#privacy') and 'Only anonymous counts' in pg.text_content('#privacy') and 'no analytics' not in pg.text_content('#privacy'))
 
     # ---------- Plans: trial clock, lock, unlock, restore. PayPal loads only after a Subscribe click ----------
     DAYMS = 86400000

@@ -149,12 +149,12 @@
 | facts | cancel: in PayPal, Settings > Payments > Manage automatic payments | PASS |  |
 | facts | unlock: ID starts with I- | PASS |  |
 | facts | restore: honest that the ID is not checked with PayPal | PASS |  |
-| facts | privacy: no server, no account, no analytics | PASS |  |
+| facts | privacy: no server, no account, only anonymous counts | PASS |  |
 | facts | storage: browser only, clearing deletes unless exported | PASS |  |
 | facts | tokens: [STUDENT_1] placeholders on device | PASS |  |
 | facts | on-device AI: Chrome 148, 22 GB, not Android or iOS, dated | PASS |  |
 | facts | browsers: honest that only Chromium was tested | PASS |  |
-| facts | refund: no promise, no invented policy | PASS |  |
+| facts | refund: states the 7-day policy, same as the refund page, and says Met cannot process it | PASS |  |
 | facts | contact: admits no support email is published | PASS |  |
 | facts | compliance: no FERPA claim | PASS |  |
 | facts | request: "usually within a few days" and "cannot promise every request" | PASS |  |

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Sub-Ready</title>
+<meta name="description" content="What Sub-Ready stores, what it counts, and what it never collects. Your class data stays in your browser.">
+<meta name="theme-color" content="#eef2fb">
+<link rel="canonical" href="https://getsubready.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sub-Ready">
+<meta property="og:title" content="Privacy: Sub-Ready">
+<meta property="og:description" content="What Sub-Ready stores, what it counts, and what it never collects. Your class data stays in your browser.">
+<meta property="og:url" content="https://getsubready.com/privacy.html">
+<meta property="og:image" content="https://getsubready.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sub-Ready: turn rough notes into a sub plan a stranger can follow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getsubready.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site no-print">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&#10003;</span> Sub-Ready</a>
+    <nav><a href="binder.html">Class binder</a><a href="compare.html">Compare</a><a href="request.html">Request a feature</a><a href="index.html#tool" class="btn small">One-day plan</a></nav>
+  </div>
+</header>
+<main class="wrap legal" id="main">
+  <p class="eyebrow" style="margin-top:28px">Privacy</p>
+  <h1>Privacy, plainly</h1>
+  <p class="muted">Last updated December 2, 2026. Sub-Ready is operated by Rerum Solutions. This page is plain-language information about how the service works. It is not legal advice.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Your plans, class binder and student names stay <strong>in your own browser</strong>. Sub-Ready has no accounts and no database, and it never uploads what you type.</li>
+    <li>Sub-Ready <strong>counts anonymous events</strong> (for example, &ldquo;a page was opened&rdquo;). The counts contain no personal data, no cookies, and nothing you typed. Details are below.</li>
+    <li>If you subscribe, <strong>PayPal</strong> handles payment. Sub-Ready never sees your card or PayPal login.</li>
+  </ul>
+
+  <h2>What stays in your browser</h2>
+  <p>Your class binder, saved plans, seating charts and notes are saved in your browser&rsquo;s local storage (<code>localStorage</code>) on your own device. Sub-Ready has no server that receives them. Clearing your browser&rsquo;s site data deletes them unless you exported a copy with Export (.json). The same storage holds your trial start date and, if you subscribe, your plan status and PayPal subscription ID, so the binder knows what to unlock. A different browser or device starts empty until you Import or use &ldquo;Restore on another device.&rdquo;</p>
+
+  <h2>Student names</h2>
+  <p>Before any AI step, the student names you list are swapped on your device for placeholders like [STUDENT_1] and are put back only in the final printout. Please don&rsquo;t put passwords, medical details or student ID numbers in your notes. Sub-Ready makes no compliance claim (for example FERPA); ask your school or district what they allow.</p>
+
+  <h2>The AI options</h2>
+  <p>On-device AI in Chrome runs on your computer. In copy-paste mode you copy a prompt into a chatbot you choose and paste its reply back. That chatbot&rsquo;s own privacy rules apply to what you paste into it, and you can see exactly what you are pasting.</p>
+
+  <h2>What Sub-Ready counts</h2>
+  <p>To learn whether anyone is using the site, Sub-Ready adds <strong>+1 to anonymous counters</strong> on a free third-party counting service, Abacus (<code>abacus.jasoncameron.dev</code>). Each count is one small request that names only the event. The events are:</p>
+  <ul>
+    <li><strong>A visit</strong>, counted once per browser tab session, and which page was opened (home, class binder, compare, request, privacy, terms, refunds).</li>
+    <li><strong>Where a visit came from</strong>, only if the link had <code>?src=</code> followed by a short label from a fixed list (for example <code>pack</code>, <code>reddit</code>). Any other label is counted as &ldquo;other.&rdquo;</li>
+    <li><strong>A class binder trial starting</strong>, a binder print pack being built, a one-day plan being built, the &ldquo;Copy as text&rdquo; button being clicked, and the print button being clicked.</li>
+    <li><strong>The Subscribe button being clicked</strong> for each plan, and PayPal reporting an approved subscription for each plan.</li>
+  </ul>
+  <p>The counts are totals. They are not tied to you, your device, your plan or your class. The request carries no page address, no referrer, no cookie and no ID, and nothing you typed. As with any website request, the counting service can see your device&rsquo;s IP address in its ordinary connection; Sub-Ready does not receive it and does not store it. The counting service is a free community tool with its own rules, and its counters are not access-controlled, so treat the totals as a rough guide.</p>
+  <p><strong>Turn it off.</strong> Counting is skipped automatically if your browser sends Do Not Track or Global Privacy Control, and while you are on localhost or a saved file. To opt out on this browser, open any Sub-Ready page with <code>?nostats=1</code> on the end of the address (use <code>?nostats=0</code> to turn it back on).</p>
+  <p><strong>Cookies.</strong> Sub-Ready sets none. It uses <code>localStorage</code> (as above) and <code>sessionStorage</code> (a note that this tab&rsquo;s visit was already counted, cleared when the tab closes).</p>
+
+  <h2>Hosting and other services</h2>
+  <ul>
+    <li><strong>Hosting.</strong> The site is served by GitHub Pages. Like any web host, it can see ordinary page requests (such as IP address and the page requested) under its own privacy statement.</li>
+    <li><strong>PayPal.</strong> The PayPal button is loaded only after you click Subscribe. Sub-Ready passes PayPal only which plan you chose, never class or student data. PayPal&rsquo;s own privacy statement covers checkout, and PayPal gives Sub-Ready&rsquo;s operator the payment details needed to run the subscription.</li>
+    <li><strong>Feature requests and bug reports.</strong> The request page opens a <em>public</em> GitHub issue in your own GitHub account. Anything you submit there is public, so leave out student names, payment details and private information.</li>
+    <li><strong>Met</strong>, the help chat, runs in your browser. What you type to Met is not sent anywhere and is not saved.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Sub-Ready is a tool for teachers and other adults. It is not directed at children, and it has no accounts for anyone.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this page changes, the date at the top changes. For questions, use the <a href="request.html">request page</a> (it creates a public GitHub issue, so please don&rsquo;t include anything private). Sub-Ready does not yet publish a contact email.</p>
+</main>
+<footer class="site-foot no-print"><div class="wrap">
+  <p>Sub-Ready runs in your browser. No accounts, no cookies, no uploads. It counts anonymous visits only (see <a href="privacy.html">Privacy</a>).</p>
+  <p class="foot-links"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refunds.html">Refunds &amp; cancellation</a> &middot; <a href="request.html">Contact / request a feature</a> &middot; <a href="compare.html">Compare</a></p>
+</div></footer>
+<script src="js/config.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/help-core.js"></script>
+<script src="js/help.js"></script>
+</body>
+</html>

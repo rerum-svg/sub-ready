@@ -2,7 +2,7 @@
 
 A free, static web tool for teachers: paste rough sub-plan notes, answer 5–8 targeted questions, and print a minute-by-minute substitute script.
 
-- **No backend, no build step, no accounts, no analytics.** Plain HTML/CSS/vanilla JS.
+- **No backend, no build step, no accounts, no cookies.** Plain HTML/CSS/vanilla JS. The only thing counted is anonymous events (see **Anonymous counters** below).
 - **The AI only reorganizes the teacher's own words.** Plain code handles times, layout, validation and checks. Anything the teacher didn't provide prints as *"Not provided — ask the office."* Any line that uses words not found in the teacher's notes is marked **Check**.
 - **Privacy:** student names are swapped for `[STUDENT_n]` tokens on the device before any AI step, and restored only in the final output. Nothing is uploaded.
 
@@ -13,7 +13,7 @@ A free, static web tool for teachers: paste rough sub-plan notes, answer 5–8 t
 - **PayPal loads only after a Subscribe click** (`js/paypal.js`). Before that, no page makes any outside request. Only the plan id goes to PayPal; no class or student data.
 - After approval, a thank-you panel shows the PayPal subscription ID, and `subready.unlocked` + `subready.subscriptionId` are saved locally. **Restore on another device**: paste the ID to unlock that browser. This is honor-based: there's no server, so the ID is not checked with PayPal.
 - Switch: `TRIAL_ON` in `js/config.js` (false = binder free for everyone). An empty plan id shows that plan as "coming soon". Trial math and unlock logic: `js/plan-core.js`.
-- Every printed pack and end-of-day note ends with "Made with Sub-Ready (free)", `https://getsubready.com/?src=pack` and a QR drawn on the device. Nothing reads or counts `?src=`; there are no analytics.
+- Every printed pack and end-of-day note ends with "Made with Sub-Ready (free)", `https://getsubready.com/?src=pack` and a QR drawn on the device. `?src=` labels from a fixed list are counted anonymously (see **Anonymous counters**).
 
 ## Class binder
 
@@ -24,7 +24,7 @@ A free, static web tool for teachers: paste rough sub-plan notes, answer 5–8 t
 - **Several periods in one day plan.** Tick the periods, type today's lesson for any of them (blank uses the any-day plan), and build one pack.
 - **Front-office print pack.** Cover sheet, schedule, one page per period and an emergency sheet. Each sheet prints on its own page.
 - **Gap check on the binder.** Lists what a stranger would still need. "Gap-check this period" sends one period to the one-day tool in the same tab (via `sessionStorage`), with the listed student names pre-filled so they're masked before any AI step.
-- No network calls, no analytics. The binder never leaves the browser unless the teacher exports it.
+- The binder code makes no network calls and never leaves the browser unless the teacher exports it.
 
 `compare.html` lists only facts each competitor publishes, with a source link and the date checked.
 
@@ -101,3 +101,19 @@ Everything is controlled in `js/config.js`:
 
 - Today: `PRO_URL: ''`, `EARLY_ACCESS: true`. The binder is free and labeled "Free early access". Plan buttons say "coming soon" and link nowhere.
 - When a checkout link exists, set `PRO_URL` to it and `EARLY_ACCESS: false`. The binder then shows a "Get the Teacher plan" button, and opens for browsers holding the unlock (`localStorage['subready.unlocked'] = '1'`, to be set by a post-checkout page). Planned prices are $5/month (Teacher) and $49/month (Building). With no server the unlock is honor-based, which is the trade-off for storing no student data.
+
+## Anonymous counters (launch, Dec 2 2026)
+
+`js/analytics.js` adds +1 to named counters on the free, no-account Abacus API (`https://abacus.jasoncameron.dev/hit/getsubready-com/<event>`). No cookies, no IDs, no referrer, no page address, nothing typed. Skipped for Do Not Track, Global Privacy Control, localhost/file pages, automated browsers (`navigator.webdriver`, so tests never count) and browsers opted out with `?nostats=1` (`?nostats=0` undoes it). Config: `ANALYTICS_ON`, `ANALYTICS_NS`, `ANALYTICS_SRC` in `js/config.js`. `privacy.html` states exactly what is counted; change both together.
+
+Events: `visit` (once per tab session), `page-<name>`, `src-<label>` (labels on the `ANALYTICS_SRC` list, otherwise `src-other`), `trial_start`, `plan_built`, `binder_pack`, `copy_text`, `print`, `subscribe_teacher|building`, `approved_teacher|building`.
+
+**Read the totals:** `scripts/stats.sh` (read-only), or one counter: `curl -s https://abacus.jasoncameron.dev/get/getsubready-com/visit`. Caveats: the counters are public and unauthenticated, so anyone who knows a name can raise it; treat them as a rough guide. They are all-time totals, and a counter expires after 6 months without a hit or read. PayPal's own dashboard is the only real source for revenue.
+
+## Legal pages
+
+`privacy.html`, `terms.html`, `refunds.html` (linked from every footer), `404.html`. The refund policy (full refund if asked within 7 days of the first charge) is a proposal that needs the owner's approval. There is no private contact address yet, so contact and refund requests go through the request page (public GitHub issues).
+
+## Tests
+
+`node tests/run-tests.js`, `run-binder-tests.js`, `run-help-tests.js`, `run-design-tests.js`, `run-launch-tests.js`, then `python3 tests/e2e_screens.py`, `e2e_binder.py`, `e2e_help.py`, `e2e_launch.py` (no URL = local server; pass `https://getsubready.com/` for the live run).

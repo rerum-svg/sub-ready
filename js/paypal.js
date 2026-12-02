@@ -67,7 +67,7 @@
     var state = P.readState(st);
     el.innerHTML =
       '<div class="plans" data-plans>' + offers.map(function (o) { return planCard(o, uid); }).join('') + '</div>' +
-      '<p class="hint pay-privacy">Checkout runs on PayPal. The PayPal button loads only after you click Subscribe, and Sub-Ready sends PayPal no class or student data. Prices are in US dollars.</p>' +
+      '<p class="hint pay-privacy">Checkout runs on PayPal. The PayPal button loads only after you click Subscribe, and Sub-Ready sends PayPal no class or student data. Prices are in US dollars. By subscribing you agree to the <a href="terms.html">Terms</a>; see <a href="refunds.html">Refunds &amp; cancellation</a>.</p>' +
       '<p class="pay-msg" role="status" data-pay-msg hidden></p>' +
       '<div class="thanks" data-thanks tabindex="-1" hidden></div>' +
       '<details class="restore" data-restore><summary>Restore on another device</summary>' +
@@ -108,6 +108,7 @@
         var key = btn.getAttribute('data-subscribe');
         var o = offers.filter(function (x) { return x.key === key; })[0];
         if (!o || !o.forSale) return;
+        window.SubReadyStats && window.SubReadyStats.count('subscribe_' + key);
         var slot = el.querySelector('[data-pp-slot="' + key + '"]');
         btn.disabled = true; btn.textContent = 'Loading PayPal\u2026'; msg('');
         loadSdk().then(function (paypal) {
@@ -116,6 +117,7 @@
             style: { shape: 'rect', color: 'gold', layout: 'horizontal', label: 'subscribe' },
             createSubscription: function (data, actions) { return actions.subscription.create({ plan_id: o.planId }); },
             onApprove: function (data) {
+              window.SubReadyStats && window.SubReadyStats.count('approved_' + key);
               var r = unlocked(data && data.subscriptionID, key, true);
               if (!r.ok) msg('PayPal approved the subscription' + (data && data.subscriptionID ? ' (ID ' + data.subscriptionID + ')' : '') + ', but this browser couldn\u2019t save the unlock. Keep the ID and use Restore.', true);
             },

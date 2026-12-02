@@ -1,6 +1,6 @@
 # Class binder test results
 
-Run: 2026-12-02T12:53:49.181Z (UTC)  
+Run: 2026-12-02T15:56:22.098Z (UTC)  
 Command: `node tests/run-binder-tests.js`  
 **215 passed, 0 failed** (215 checks)
 
@@ -207,7 +207,7 @@ Rendered packs: `tests/out/pack-emergency.html`, `tests/out/pack-day.html`
 | pages | compare page: no repeated customer counts or testimonials | PASS |  |
 | pages | landing: honest pricing ($5 teacher, $49 school, cancel anytime in PayPal), no fake urgency | PASS |  |
 | pages | landing: still says it is actively being built | PASS |  |
-| pages | privacy copy: checkout on PayPal, no class or student data sent, still "no analytics" | PASS |  |
+| pages | privacy copy: checkout on PayPal, no class or student data sent, says anonymous counts only | PASS |  |
 | pages | compare page: pricing matches the site | PASS |  |
 | pages | hero: new headline and subhead | PASS |  |
 | pages | hero: primary "Find the gaps in my plan" -> tool, secondary "Set up my class binder" -> binder | PASS |  |

@@ -96,12 +96,12 @@ check('facts', 'pricing: Teacher $5/month and Building $49/month, PayPal, cancel
 check('facts', 'cancel: in PayPal, Settings > Payments > Manage automatic payments', /Settings, then Payments, then Manage automatic payments/.test(A('how do I cancel')) && /in PayPal/.test(A('how do I cancel')));
 check('facts', 'unlock: ID starts with I-', /starts with I-/.test(A('how does my subscription unlock')));
 check('facts', 'restore: honest that the ID is not checked with PayPal', /does not check the ID with PayPal/.test(A('restore on another device')));
-check('facts', 'privacy: no server, no account, no analytics', /no server, no account, no database and no analytics/.test(A('is my data private')));
+check('facts', 'privacy: no server, no account, only anonymous counts', /no server, no account and no database/.test(A('is my data private')) && /anonymous \+1 counts/.test(A('is my data private')));
 check('facts', 'storage: browser only, clearing deletes unless exported', /Only in your browser/.test(A('where is my data saved')) && /clearing your browser data deletes the binder unless you exported/.test(A('where is my data saved')));
 check('facts', 'tokens: [STUDENT_1] placeholders on device', /\[STUDENT_1\]/.test(A('student names tokenizing')) && /on your device/.test(A('student names tokenizing')));
 check('facts', 'on-device AI: Chrome 148, 22 GB, not Android or iOS, dated', /Chrome 148/.test(A('on-device requirements')) && /22 GB/.test(A('on-device requirements')) && /Android, iOS/.test(A('on-device requirements')) && /November 2026/.test(A('on-device requirements')));
 check('facts', 'browsers: honest that only Chromium was tested', /tested in a Chromium browser/.test(A('which browsers work')) && /not tested all/.test(A('which browsers work')));
-check('facts', 'refund: no promise, no invented policy', /cannot promise or process refunds/.test(A('refund')) && !/you will (get|receive) a refund/i.test(A('refund')));
+check('facts', 'refund: states the 7-day policy, same as the refund page, and says Met cannot process it', /within 7 days of your first charge/.test(A('refund')) && /refunded in full/.test(A('refund')) && /cannot process a refund myself/.test(A('refund')) && /within 7 days of your first charge/.test(read('refunds.html')) && /refund the charge|refund that charge in full/.test(read('refunds.html')));
 check('facts', 'contact: admits no support email is published', /no support email or phone line published/.test(A('how do I contact support')));
 check('facts', 'compliance: no FERPA claim', /makes no compliance claim/.test(A('ferpa')));
 check('facts', 'request: "usually within a few days" and "cannot promise every request"', /usually deliver within a few days/.test(A('can I request a feature')) && /cannot promise every request/.test(A('can I request a feature')));
@@ -129,7 +129,7 @@ check('met', 'help.js has no "Questions?" label left over', !/Questions\?/.test(
 // ---------- privacy and cost of the chat code ----------
 check('privacy', 'help code makes no network calls', !/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|new Image|\.src\s*=|importScripts/.test(helpJs + read('js/help-core.js')));
 check('privacy', 'help code does not store what people type', !/localStorage|sessionStorage|indexedDB|document\.cookie/.test(helpJs) && !/localStorage\.|sessionStorage|indexedDB|document\.cookie/.test(read('js/help-core.js')));
-check('privacy', 'no outside scripts, styles or fonts added', !/<(link|script)[^>]+(href|src)="(https?:)?\/\//i.test(['index.html', 'binder.html', 'compare.html', 'request.html'].map(read).join('\n')));
+check('privacy', 'no outside scripts, styles or fonts added', !/<(script)[^>]+src="(https?:)?\/\//i.test(['index.html', 'binder.html', 'compare.html', 'request.html', 'privacy.html', 'terms.html', 'refunds.html'].map(read).join('\n')) && !/<link[^>]+rel="(stylesheet|preload|prefetch)"[^>]*href="(https?:)?\/\//i.test(['index.html', 'binder.html', 'compare.html', 'request.html', 'privacy.html', 'terms.html', 'refunds.html'].map(read).join('\n')));
 
 // ---------- on every page ----------
 ['index.html', 'binder.html', 'compare.html', 'request.html'].forEach(p => {

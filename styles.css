@@ -393,3 +393,10 @@ table.pk-chart{width:100%;table-layout:fixed;border-collapse:separate;border-spa
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.met-panel{background:#fff}}
 @media (prefers-reduced-transparency:reduce){.met-panel{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:480px){.met-panel{right:8px;left:8px;width:auto;bottom:70px;max-height:calc(100vh - 90px)}.met-btn{right:10px;bottom:10px}}
+
+/* legal pages and footer links */
+.foot-links a{white-space:nowrap}
+.legal{max-width:760px}
+.legal h2{margin-top:1.6em}
+.legal li{margin:.35em 0}
+.legal code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}

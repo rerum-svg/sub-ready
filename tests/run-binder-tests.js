@@ -368,12 +368,12 @@ check(g, 'compare page: no repeated customer counts or testimonials', !/214|test
 const idx = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 check(g, 'landing: honest pricing ($5 teacher, $49 school, cancel anytime in PayPal), no fake urgency', /\$5\/month per teacher/.test(idx) && /\$49\/month per school/.test(idx) && /Cancel anytime in PayPal/.test(idx) && !/limited time|only \d+ left|hurry|act now|spots left|testimonial|trusted by|\d+\s*(teachers|schools) (use|love)/i.test(idx + cmp + fs.readFileSync(path.join(root, 'binder.html'), 'utf8') + payJs));
 check(g, 'landing: still says it is actively being built', /actively being built/.test(idx));
-check(g, 'privacy copy: checkout on PayPal, no class or student data sent, still "no analytics"', /checkout runs on PayPal/i.test(idx) && /sends PayPal no class or student data/.test(idx) && /no analytics/.test(idx));
+check(g, 'privacy copy: checkout on PayPal, no class or student data sent, says anonymous counts only', /checkout runs on PayPal/i.test(idx) && /sends PayPal no class or student data/.test(idx) && /Only anonymous counts/.test(idx) && !/no analytics/.test(idx));
 check(g, 'compare page: pricing matches the site', /3-day free trial/.test(cmp) && /\$5\/month per teacher/.test(cmp) && !/not on sale yet/.test(cmp));
 const hero = idx.split('<section class="hero')[1].split('</section>')[0];
-check(g, 'hero: new headline and subhead', /Your sub can&rsquo;t ask what &ldquo;the blue bin&rdquo; means\./.test(hero) && /Sub-Ready finds those gaps before you&rsquo;re out\. Answer 5 to 8 questions and print a plan with times, routines, helpers and emergency info\. Nothing is uploaded\./.test(hero));
+check(g, 'hero: new headline and subhead', /Your sub can&rsquo;t ask what &ldquo;the blue bin&rdquo; means\./.test(hero) && /Sub-Ready finds those gaps before you&rsquo;re out\. Answer 5 to 8 questions and print a plan with times, routines, helpers and emergency info\. Your notes aren&rsquo;t uploaded\./.test(hero));
 check(g, 'hero: primary "Find the gaps in my plan" -> tool, secondary "Set up my class binder" -> binder', /class="btn" id="heroFind" href="#tool">Find the gaps in my plan</.test(hero) && /class="btn ghost" id="heroBinder" href="binder.html">Set up my class binder</.test(hero));
-check(g, 'hero: microcopy', /Free\. No account\. Nothing uploaded\./.test(hero));
+check(g, 'hero: microcopy', /Free\. No account\. Your notes aren&rsquo;t uploaded\./.test(hero));
 const coreSrc = fs.readFileSync(path.join(root, 'js/core.js'), 'utf8');
 check(g, 'hero claim "5 to 8 questions" matches the tool (enforced 5-8)', /enforce 5-8/.test(coreSrc));
 // Print footer loop
