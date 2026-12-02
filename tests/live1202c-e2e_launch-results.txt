@@ -1,0 +1,63 @@
+PASS visit: page-index, visit and src-reddit are counted, nothing else ['page-index', 'visit', 'src-reddit']
+PASS visit: every request is a plain GET to the counter with no query string 
+PASS visit: counter namespace is getsubready-com 
+PASS visit: no referrer, no cookie, no auth header sent to the counter [None, None, None]
+PASS visit: the site set no cookies []
+PASS reload in the same tab: not counted again ['page-index', 'visit', 'src-reddit']
+PASS binder, same session: page-binder and trial_start only (visit and src not repeated) ['page-binder', 'trial_start']
+PASS binder reload: the trial start is not counted twice []
+PASS binder: building a print pack counts binder_pack once ['binder_pack']
+PASS binder: print button counts print ['print']
+PASS no JS errors (counter run) []
+PASS one-day tool: finishing a plan counts plan_built ['plan_built']
+PASS copy as text counts copy_text ['copy_text']
+PASS print counts print ['print']
+PASS counts carry no plan text: nothing but the fixed key in any counter URL 
+PASS Subscribe (Teacher) click counts subscribe_teacher ['subscribe_teacher']
+PASS PayPal receives the Teacher plan id from config 
+PASS approval counts approved_teacher and unlocks the browser ['approved_teacher']
+PASS thank-you panel keeps the cancel instructions and links to the binder 
+PASS an unlocked browser opens the binder as Teacher plan and does not start a trial Teacher plan
+PASS Subscribe (Building) click counts subscribe_building and uses the Building plan id ['subscribe_building']
+PASS approval counts approved_building ['approved_building']
+PASS a bad subscription id is rejected with a message and does not unlock That doesn’t look like a PayPal subscription ID. It starts with I- (for example I-AB12CD34EF56).
+PASS a good subscription id (any case, with spaces) unlocks this browser 
+PASS Do Not Track: nothing is counted []
+PASS Global Privacy Control: nothing is counted []
+PASS automated browser: nothing is counted []
+PASS ?nostats=1: opts this browser out, nothing counted []
+PASS opt-out persists across pages []
+PASS ?nostats=0: counting resumes ['page-index', 'visit']
+PASS unknown ?src= label is counted as src-other only ['page-index', 'visit', 'src-other']
+PASS counter service down: the site still works and throws no errors []
+PASS index.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS binder.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS compare.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS request.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS privacy.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS terms.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS refunds.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS privacy.html: key text present on the rendered page 
+PASS terms.html: key text present on the rendered page 
+PASS refunds.html: key text present on the rendered page 
+PASS 375px index.html: no sideways scrolling (375 of 375) []
+PASS 375px index.html: regular buttons are at least 36px tall []
+PASS 375px binder.html: no sideways scrolling (375 of 375) []
+PASS 375px binder.html: regular buttons are at least 36px tall []
+PASS 375px compare.html: no sideways scrolling (375 of 375) []
+PASS 375px compare.html: regular buttons are at least 36px tall []
+PASS 375px request.html: no sideways scrolling (375 of 375) []
+PASS 375px request.html: regular buttons are at least 36px tall []
+PASS 375px privacy.html: no sideways scrolling (375 of 375) []
+PASS 375px privacy.html: regular buttons are at least 36px tall []
+PASS 375px terms.html: no sideways scrolling (375 of 375) []
+PASS 375px terms.html: regular buttons are at least 36px tall []
+PASS 375px refunds.html: no sideways scrolling (375 of 375) []
+PASS 375px refunds.html: regular buttons are at least 36px tall []
+PASS 375px binder.html?src=onfile: no sideways scrolling (375 of 375) []
+PASS 375px binder.html?src=onfile: regular buttons are at least 36px tall []
+PASS 375px: Met panel fits inside the screen [8, 367, 207.765625, 742, 375, 812]
+PASS 404: unknown address gets HTTP 404 and our own page 404
+PASS 404: nested address still styled (absolute paths) 404
+PASS LIVE: real counter API received visit, page-index and src-pack from the live site (test namespace getsubready-livetest-1796227353) {'visit': 1, 'page-index': 1, 'src-pack': 1}
+62 passed, 0 failed
