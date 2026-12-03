@@ -92,6 +92,24 @@
     refreshPreview();
   });
 
+  // "Try it with an example": fills step 1 with a made-up 2nd-grade day so a first-time visitor sees what Sub-Ready does.
+  var EXAMPLE = {
+    plan: "morning wrk 8:15 - the usual, theyll know\nMaya L. passes out folders\nDOL on board then calendar\nreading grps - Will R. grp first, use the green bin\nsnack ~10\nmath: pg 112 #1-15 odd. if time stations\nlunch 11:30-12:05\nart w/ Mrs K (they walk themselves??)\nread aloud chap 6\npack up, leave WS in the tray",
+    className: '2nd grade, Room 14 (example)',
+    routines: 'clap twice = attention',
+    helpers: 'Maya L. - line leader, v reliable\nWill R. - knows where everything is',
+    names: 'Maya L.\nWill R.\nJaylen'
+  };
+  var tryBtn = $('tryExample');
+  if (tryBtn) tryBtn.addEventListener('click', function () {
+    var typed = ['plan', 'className', 'routines', 'helpers', 'names'].some(function (id) { return $(id).value.trim(); });
+    if (typed && !confirm('Replace what you typed with the example?')) return;
+    Object.keys(EXAMPLE).forEach(function (id) { $(id).value = EXAMPLE[id]; });
+    refreshPreview();
+    window.SubReadyStats && window.SubReadyStats.count('try_example');
+    $('findGaps').focus();
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
     b.addEventListener('click', function () {
       var t = $(b.getAttribute('data-copy'));

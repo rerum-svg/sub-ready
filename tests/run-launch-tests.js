@@ -17,7 +17,7 @@ let g = 'analytics';
 check(g, 'url for a known event', A.urlFor('visit', 'getsubready-com') === 'https://abacus.jasoncameron.dev/hit/getsubready-com/visit');
 check(g, 'rejects bad keys (slashes, uppercase, spaces, dots, empty, long, non-strings)', ['a/b', 'Visit', 'a b', 'a.b', '', 'x'.repeat(41), null, 5, '../x', 'a?b=1'].every(k => A.urlFor(k) === ''));
 check(g, 'every event key is valid and unique', A.EVENTS.every(k => A.validKey(k)) && new Set(A.EVENTS).size === A.EVENTS.length);
-check(g, 'event list is exactly the documented set', A.EVENTS.join() === 'visit,trial_start,binder_pack,plan_built,copy_text,print,subscribe_teacher,subscribe_building,approved_teacher,approved_building');
+check(g, 'event list is exactly the documented set', A.EVENTS.join() === 'visit,trial_start,binder_pack,plan_built,try_example,copy_text,print,subscribe_teacher,subscribe_building,approved_teacher,approved_building');
 check(g, 'src: allowed label', A.srcKey('?src=reddit', ['reddit', 'x']) === 'src-reddit');
 check(g, 'src: case-insensitive and with other params', A.srcKey('?a=1&src=Reddit&b=2', ['reddit']) === 'src-reddit');
 check(g, 'src: unknown label becomes src-other (no new counters can be invented)', A.srcKey('?src=whatever123', ['reddit']) === 'src-other');
@@ -45,7 +45,7 @@ check(g, 'never reads what the teacher typed or stored binder data', !/subready\
 check(g, 'sends no referrer and no credentials', /referrerPolicy: 'no-referrer'/.test(js) && /credentials: 'omit'/.test(js));
 check(g, 'only one outside host in the code (Abacus)', (js.match(/https?:\/\/[a-z0-9.-]+/gi) || []).filter(u => !/jasoncameron/.test(u)).length === 0);
 check(g, 'only analytics.js reads ?src= or location.search', ['js/app.js', 'js/binder.js', 'js/paypal.js', 'js/core.js', 'js/binder-core.js', 'js/plan-core.js'].every(f => !/location\.search|URLSearchParams/.test(read(f))));
-check(g, 'hooks exist for every promised event', [['js/binder.js', "count('trial_start')"], ['js/binder.js', "count('binder_pack')"], ['js/binder.js', "count('print')"], ['js/app.js', "count('plan_built')"], ['js/app.js', "count('copy_text')"], ['js/app.js', "count('print')"], ['js/paypal.js', "count('subscribe_' + key)"], ['js/paypal.js', "count('approved_' + key)"]].every(([f, s]) => read(f).indexOf(s) > -1));
+check(g, 'hooks exist for every promised event', [['js/binder.js', "count('trial_start')"], ['js/binder.js', "count('binder_pack')"], ['js/binder.js', "count('print')"], ['js/app.js', "count('plan_built')"], ['js/app.js', "count('try_example')"], ['js/app.js', "count('copy_text')"], ['js/app.js', "count('print')"], ['js/paypal.js', "count('subscribe_' + key)"], ['js/paypal.js', "count('approved_' + key)"]].every(([f, s]) => read(f).indexOf(s) > -1));
 check(g, 'analytics.js is loaded right after config.js on every app page', ['index.html', 'binder.html', 'compare.html', 'request.html', 'privacy.html', 'terms.html', 'refunds.html'].every(p => /js\/config\.js"><\/script>\s*<script src="js\/analytics\.js"><\/script>/.test(html[p])));
 check(g, 'config has the switch, namespace and src list', CFG.ANALYTICS_ON === true && /^[a-z0-9-]{3,60}$/.test(CFG.ANALYTICS_NS) && Array.isArray(CFG.ANALYTICS_SRC));
 const stats = read('scripts/stats.sh');

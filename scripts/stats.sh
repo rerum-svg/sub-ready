@@ -8,7 +8,7 @@
 NS="${NS:-getsubready-com}"
 BASE="https://abacus.jasoncameron.dev/get/$NS"
 SRCS="pack text principal onfile x reddit facebook producthunt directory school friend other"
-KEYS="visit page-index page-binder page-compare page-request page-privacy page-terms page-refunds trial_start plan_built binder_pack copy_text print subscribe_teacher subscribe_building approved_teacher approved_building"
+KEYS="visit page-index page-binder page-compare page-request page-privacy page-terms page-refunds trial_start plan_built try_example binder_pack copy_text print subscribe_teacher subscribe_building approved_teacher approved_building"
 for s in $SRCS; do KEYS="$KEYS src-$s"; done
 printf "Sub-Ready counters (%s) at %s\n" "$NS" "$(date '+%Y-%m-%d %H:%M %Z')"
 for k in $KEYS; do

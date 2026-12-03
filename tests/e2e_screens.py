@@ -98,6 +98,15 @@ with sync_playwright() as p:
     pg.fill('#plan', samples[3]['plan']); pg.click('#findGaps')
     pg.click('#writeScript'); pg.wait_for_selector('.script')
     ok('no-AI mode produces a script', 'Schedule' in pg.text_content('#output'))
+    # "Try it with an example" fills step 1 and runs end to end with no AI
+    pg.goto(base, wait_until='networkidle'); pg.check('input[name=mode][value=none]')
+    ok('try-example button is visible in step 1', pg.is_visible('#tryExample'))
+    pg.click('#tryExample')
+    ok('try-example fills the plan and names', 'green bin' in pg.input_value('#plan') and 'Maya L.' in pg.input_value('#names'))
+    ok('try-example masks example names in the preview', 'Maya L.' not in pg.text_content('#maskedPreview') and '[STUDENT_' in pg.text_content('#maskedPreview'))
+    pg.click('#findGaps'); pg.click('#writeScript'); pg.wait_for_selector('.script')
+    ok('try-example builds a plan', 'Schedule' in pg.text_content('#output'))
+    pg.screenshot(path=str(screens / (prefix + 'try-example.png')), full_page=False)
     # Print rendering of sample 2 output
     run_sample(samples[1], False)
     pg.emulate_media(media='print')
