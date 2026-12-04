@@ -53,6 +53,10 @@ PASS hs-chem-split: right name in right place: Art and Will cannot sit together
 PASS hs-chem-split: copy as text: plain plan with names and getsubready link -- Copied. Paste it into a text or email to the office or your sub.
 PASS malformed AI reply shows friendly error -- Couldn’t find the plan data in that reply. Ask the chatbot: "Please resend only the JSON in a ```json block."
 PASS no-AI mode produces a script
+PASS try-example button is visible in step 1
+PASS try-example fills the plan and names
+PASS try-example masks example names in the preview
+PASS try-example builds a plan
 PASS ms-math: gap prompt has no student names
 PASS ms-math: 5-8 questions in UI -- 6
 PASS ms-math: script prompt has no student names

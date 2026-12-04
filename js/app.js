@@ -135,11 +135,22 @@
     if (note) { note.hidden = false; }
   })();
 
+  // Funnel counter: did the visitor ever reach step 1? Counted once per tab when step 1 scrolls into view.
+  (function () {
+    var box = $('step-input'), S = window.SubReadyStats;
+    if (!box || !S || typeof window.IntersectionObserver !== 'function') return;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); S.once('tool_seen'); }
+    }, { threshold: 0.3 });
+    io.observe(box);
+  })();
+
   // ---------- step 1: find gaps ----------
   $('findGaps').addEventListener('click', function () {
     var err = C.validateInput($('plan').value);
     if (err) { show($('inputError'), err); $('plan').focus(); return; }
     hide($('inputError'));
+    window.SubReadyStats && window.SubReadyStats.count('gaps_checked');
     var m = maskAll();
     state.lint = C.lintPlan(m.plan, m.info);
     $('step-gaps').hidden = false;

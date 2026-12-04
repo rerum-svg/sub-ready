@@ -106,7 +106,7 @@ Everything is controlled in `js/config.js`:
 
 `js/analytics.js` adds +1 to named counters on the free, no-account Abacus API (`https://abacus.jasoncameron.dev/hit/getsubready-com/<event>`). No cookies, no IDs, no referrer, no page address, nothing typed. Skipped for Do Not Track, Global Privacy Control, localhost/file pages, automated browsers (`navigator.webdriver`, so tests never count) and browsers opted out with `?nostats=1` (`?nostats=0` undoes it). Config: `ANALYTICS_ON`, `ANALYTICS_NS`, `ANALYTICS_SRC` in `js/config.js`. `privacy.html` states exactly what is counted; change both together.
 
-Events: `visit` (once per tab session), `page-<name>`, `src-<label>` (labels on the `ANALYTICS_SRC` list, otherwise `src-other`), `trial_start`, `plan_built`, `try_example`, `binder_pack`, `copy_text`, `print`, `subscribe_teacher|building`, `approved_teacher|building`.
+Events: `visit` (once per tab session), `page-<name>`, `src-<label>` (labels on the `ANALYTICS_SRC` list, otherwise `src-other`), `trial_start`, `tool_seen` (step 1 of the one-day tool scrolled into view, once per tab), `gaps_checked` (Find the gaps run), `plan_built`, `try_example`, `binder_pack`, `copy_text`, `print`, `subscribe_teacher|building`, `approved_teacher|building`.
 
 **Read the totals:** `scripts/stats.sh` (read-only), or one counter: `curl -s https://abacus.jasoncameron.dev/get/getsubready-com/visit`. Caveats: the counters are public and unauthenticated, so anyone who knows a name can raise it; treat them as a rough guide. They are all-time totals, and a counter expires after 6 months without a hit or read. PayPal's own dashboard is the only real source for revenue.
 

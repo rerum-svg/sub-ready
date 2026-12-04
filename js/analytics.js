@@ -14,7 +14,7 @@
   'use strict';
   var API = 'https://abacus.jasoncameron.dev/hit/';
   var DEFAULT_NS = 'getsubready-com';
-  var EVENTS = ['visit', 'trial_start', 'binder_pack', 'plan_built', 'try_example', 'copy_text', 'print',
+  var EVENTS = ['visit', 'trial_start', 'binder_pack', 'tool_seen', 'gaps_checked', 'plan_built', 'try_example', 'copy_text', 'print',
     'subscribe_teacher', 'subscribe_building', 'approved_teacher', 'approved_building'];
   var PAGES = ['index', 'binder', 'compare', 'request', 'privacy', 'terms', 'refunds'];
   var SRC_DEFAULT = ['pack', 'text', 'principal', 'onfile', 'x', 'reddit', 'facebook', 'producthunt', 'directory', 'school', 'friend'];

@@ -1,0 +1,422 @@
+=== e2e_screens
+PASS page loads (HTTP 200) 
+PASS device AI status shown available (first use downloads the model)
+PASS hero: new headline Your sub can’t ask what “the blue bin” means.
+PASS hero: primary button goes to the tool 
+PASS hero: secondary button goes to the binder 
+PASS onfile: emergency-plan section visible with 6 folder items 
+PASS onfile: button opens the binder (?src=onfile) 
+PASS onfile: binder page loads from the section button https://getsubready.com/binder.html?src=onfile
+PASS pricing: Teacher and Building subscribe buttons shown 
+PASS pricing: PayPal SDK not loaded on page load 
+PASS askschool: principal note shown, opens in own email with no recipient 
+PASS empty input shows error Paste your plan first — even rough notes are fine.
+PASS elem-2nd: gap prompt has no student names 
+PASS elem-2nd: 5-8 questions in UI 8
+PASS elem-2nd: script prompt has no student names 
+PASS elem-2nd: names restored in output 
+PASS elem-2nd: no tokens left 
+PASS elem-2nd: right name in right place: Will R.'s group goes first 
+PASS elem-2nd: right name in right place: Maya L.: Line leader 
+PASS elem-2nd: right name in right place: Will R.: Knows where everything is 
+PASS elem-2nd: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS ms-math: gap prompt has no student names 
+PASS ms-math: 5-8 questions in UI 6
+PASS ms-math: script prompt has no student names 
+PASS ms-math: names restored in output 
+PASS ms-math: no tokens left 
+PASS ms-math: right name in right place: chatty; Grace S sits up front 
+PASS ms-math: right name in right place: Destiny M: Can pass out chromebooks 
+PASS ms-math: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS hs-english: gap prompt has no student names 
+PASS hs-english: 5-8 questions in UI 8
+PASS hs-english: script prompt has no student names 
+PASS hs-english: names restored in output 
+PASS hs-english: no tokens left 
+PASS hs-english: right name in right place: May B. leads group 2 
+PASS hs-english: right name in right place: May B.: Group 2 leader 
+PASS hs-english: right name in right place: Hunter J.: Tech help 
+PASS hs-english: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS k-halfday: gap prompt has no student names 
+PASS k-halfday: 5-8 questions in UI 8
+PASS k-halfday: script prompt has no student names 
+PASS k-halfday: names restored in output 
+PASS k-halfday: no tokens left 
+PASS k-halfday: right name in right place: Jaylen sits next to you 
+PASS k-halfday: right name in right place: Ava T. has an EpiPen 
+PASS k-halfday: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS hs-chem-split: gap prompt has no student names 
+PASS hs-chem-split: 5-8 questions in UI 8
+PASS hs-chem-split: script prompt has no student names 
+PASS hs-chem-split: names restored in output 
+PASS hs-chem-split: no tokens left 
+PASS hs-chem-split: right name in right place: Art and Will cannot sit together 
+PASS hs-chem-split: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS malformed AI reply shows friendly error Couldn’t find the plan data in that reply. Ask the chatbot: "Please resend only the JSON in a ```json block."
+PASS no-AI mode produces a script 
+PASS try-example button is visible in step 1 
+PASS try-example fills the plan and names 
+PASS try-example masks example names in the preview 
+PASS try-example builds a plan 
+PASS ms-math: gap prompt has no student names 
+PASS ms-math: 5-8 questions in UI 6
+PASS ms-math: script prompt has no student names 
+PASS ms-math: names restored in output 
+PASS ms-math: no tokens left 
+PASS ms-math: right name in right place: chatty; Grace S sits up front 
+PASS ms-math: right name in right place: Destiny M: Can pass out chromebooks 
+PASS ms-math: copy as text: plain plan with names and getsubready link Copied. Paste it into a text or email to the office or your sub.
+PASS one-day tool: no requests to any other server (nothing clicked Subscribe) 
+PASS no JS errors 
+69 passed, 0 failed
+=== e2e_binder
+PASS binder page loads (HTTP 200) 
+PASS day 0: labeled "Free trial · 3 days left" Free trial · 3 days left
+PASS day 0: trial start saved in this browser 
+PASS says it is saved only in this browser 
+PASS trial note: 3 days, nothing deleted, export always works, $5/month Your 3-day free trial started in this browser and runs until December 7, 2026. After that, everything you saved stays here and you can always export it; editing and printing need the Teacher plan ($5/
+PASS day 0: subscribe offered but PayPal not loaded 
+PASS default contact roles offered 
+PASS after reload: status says loaded Loaded from this browser
+PASS after reload: shared fields kept 
+PASS after reload: 3 periods kept 
+PASS after reload: period fields kept 
+PASS after reload: contacts kept 
+PASS saved in localStorage under subready.binder.v1 
+PASS gap check: complete binder shows nothing missing Nothing obvious is missing. A stranger should be able to run this.
+PASS gap check: vague any-day plan flagged 2 things a sub would still need. Blank items print as “Not provided — ask the office.”Period 3 - Math 7Any-day plan, "Do the usual warm-up": "the usual" assumes the sub already knows your routine.Any-
+PASS emergency plan: 7 sheets (cover, schedule, 3 periods, end-of-day note, emergency) 7
+PASS emergency plan: periods in time order ['Period 1 - Math 6', 'Period 3 - Math 7', 'Period 5 - Advisory']
+PASS emergency plan: no "before you print" warning when complete 
+PASS print: editor hidden 
+PASS print: site header hidden 
+PASS print: pack visible 
+PASS print: each sheet breaks to a new page 
+PASS print: last sheet adds no blank page 
+PASS print PDF: one page per sheet (7 pages) 7
+PASS print PDF: page 1 is the cover 
+PASS print PDF: page 2 is the schedule 
+PASS print PDF: page 6 is the end-of-day note 
+PASS print PDF: last page is the emergency sheet 
+PASS print PDF: pack ends with "Made with Sub-Ready (free)" + pack URL 
+PASS print PDF: end-of-day note has the footer too 
+PASS print footer QR scans to https://getsubready.com/?src=pack https://getsubready.com/?src=pack
+PASS print PDF: no editor text leaked 
+PASS day plan: unticked period left out (6 sheets) 6
+PASS day plan: today’s lesson used 
+PASS day plan: other period falls back to any-day plan 
+PASS day plan: date on the cover 
+PASS export: file named sub-ready-binder.json 
+PASS export: file has the binder 
+PASS fresh browser starts empty 
+PASS import: round trip identical to exported binder 
+PASS import: fields shown in the form 
+PASS import: saved, survives reload 
+PASS import: wrong file shows a clear error 
+PASS import: wrong file leaves binder untouched 
+PASS delete: status says deleted 
+PASS delete: gone after reload 
+PASS hand-off: one-day tool opens with the plan filled in 
+PASS hand-off: note shown 
+PASS hand-off: emergency info carried 
+PASS hand-off: listed names carried for masking Jaylen
+Noah
+Ava T.
+Maya L.
+Will R.
+Grace S.
+PASS hand-off: no listed student name reaches the AI prompt 
+PASS hand-off: used once (cleared after reload) 
+PASS landing: binder labeled 3-day free trial 
+PASS landing: honest pricing, cancel anytime in PayPal 
+PASS landing: privacy says checkout runs on PayPal with no class or student data 
+PASS day 2: "1 day left", binder editable Free trial · 1 day left
+PASS day 2: edits still save 
+PASS legacy 14-day trial: 1 day left on day 13, still editable Free trial · 1 day left
+PASS day 15: labeled "Trial ended", gate says so 
+PASS day 15: lock note says nothing was deleted and export works 
+PASS day 15: saved data still shown in full 
+PASS day 15: editing locked (sections inert, import and delete disabled) 
+PASS day 15: scripted edits are not saved and no print pack opens 
+PASS day 15: Export still works and holds the whole binder 
+PASS day 15: no data lost (storage unchanged) 
+PASS day 15: PayPal not loaded before a Subscribe click 
+PASS subscribe click: SDK requested with the Sub-Ready client id, vault and subscription intent ['https://www.paypal.com/sdk/js?client-id=AY5HQPWM12-j5wkw9D6iiTnOuNShiZi9H8WAhLbmHXaZ8EnEQkS5Oy7bW-cGRyJy6XBeayZ8jClFmNyI&vault=true&intent=subscription']
+PASS approval: only the Teacher plan id is sent to PayPal {'plan_id': 'P-4HY43543H4125745JNMEW6UY'}
+PASS approval: thank-you panel shows the subscription id and how to cancel Thank you! Your Teacher plan is active in this browser.Your PayPal subscription ID is I-TESTSUB12345 CopyKeep this ID. Y
+PASS approval: unlocked flag and id saved locally 
+PASS approval: binder unlocked in place 
+PASS approval: nothing lost 
+PASS approval: still unlocked after reload, edits save again 
+PASS building: only the Building plan id is sent to PayPal 
+PASS building: thank-you says to share the school file with staff 
+PASS building: binder unlocked, labeled Building plan 
+PASS restore: copy is honest (no server check) 
+PASS restore: bad id refused, still locked 
+PASS restore: pasted id unlocks this browser 
+PASS restore: no PayPal request at all 
+PASS restore: data intact 
+PASS empty Building id: no Building subscribe button, shows "Coming soon" 
+PASS ?src=pack: landing loads normally (HTTP 200) 
+PASS ?src=pack: no outside request before Subscribe 
+PASS ?src=pack: binder loads normally 
+PASS real PayPal: Teacher button renders with the Sub-Ready client id 
+PASS real PayPal: Building button renders too (same SDK, loaded once) 
+PASS real PayPal: outside requests only to PayPal after the click www.paypal.com www.paypalobjects.com
+PASS real PayPal: no error message shown 
+PASS design: cards are frosted glass (backdrop-filter blur) blur(22px) saturate(1.8)
+PASS design: system font stack 
+PASS app says it is actively being built 
+PASS chart: 4 x 5 grid shown 
+PASS chart: click a name, then a seat, places it 
+PASS chart: drag a name onto a seat places it {(0, 0): {'r': 0, 'c': 0, 'name': 'Jaylen', 'say': '', 'note': ''}, (1, 2): {'r': 1, 'c': 2, 'name': 'Noah', 'say': '', 'note': ''}}
+PASS chart: drag a seated student to move them 
+PASS chart: pronunciation and note saved on the seat 
+PASS chart: placed names leave the name list 
+PASS school: lesson added to the bank 
+PASS after reload: chart kept (3 seats, 4 x 5) 
+PASS after reload: quick-win fields kept 
+PASS after reload: story activity and lesson bank kept 
+PASS pack: cover, schedule, 3 periods, seating, 2 story sheets, note, emergency (10 sheets) 10
+PASS pack: seating chart page has names and how to say them 
+PASS pack: quick-win fields printed on the schedule page 
+PASS note: two QR codes (email + text) 
+PASS note: links go to the teacher’s own address and number ['mailto:ms.rivera@lincoln.example.org?subject=Sub%20note%3A%20Room%20214&body=End-of-day%20note%2C%20Room%20214%0AHow%20it%20went%3A%0ADone%3A%0ANot%20done%3A%0AAnything%20I%20should%20know%3A%0AFrom
+PASS note: no student name or binder notes in the links 
+PASS note: email QR scans to exactly its prefilled link mailto:ms.rivera@lincoln.example.org?subject=Sub%20note%3A%2
+PASS note: text QR scans to exactly its prefilled link sms:5552014477?&body=End-of-day%20note%2C%20Room%20214%0AHow
+PASS print: frosted glass switched off (no backdrop-filter) 
+PASS print: plain white page 
+PASS print PDF: one page per sheet, seating chart on one page (10) 10
+PASS print PDF: seating chart page shows every seated name 
+PASS print PDF: end-of-day note page 
+PASS print PDF: pass-the-page story sheets 
+PASS print PDF: a full 10 x 10 chart with long notes still fits one page 6 pages for 6 sheets
+PASS school file: downloaded as sub-ready-school-file.json 
+PASS school file: no student names, health notes, charts or teacher contact 
+PASS school file: has bells, procedures, contacts and the lesson 
+PASS school import: merged message lists what was filled and kept Merged sub-ready-school-file.json: filled School name, Bell schedule, When the sub arrives, Emergency procedures, Dismissal, Phone policy, Must-follow rules, Before you leave; 3 contacts; 1 lesson add
+PASS school import: blanks filled, own text kept 
+PASS school import: contacts and lesson bank arrived 
+PASS school import: a bank lesson becomes a period’s any-day plan 
+PASS school import: a binder file is refused clearly 
+PASS hand-off: seating-chart and pronunciation names join the hidden list Jaylen
+Noah
+Ava T.
+Maya L.
+Will R.
+Grace S.
+Nguyen
+Siobhan
+Student00
+Student01
+Student02
+Student03
+Student04
+Student05
+Student06
+Student07
+Student08
+Student09
+Student10
+Student11
+Student12
+Student13
+S
+PASS hand-off: a chart-only name never reaches the AI prompt 
+PASS new features: no requests to any other server 
+PASS compare page loads (HTTP 200) 
+PASS compare page: 6 rows 
+PASS compare page: 5 source links 
+PASS mobile: no horizontal overflow 
+PASS no requests to any other server 
+PASS no JS errors 
+134 passed, 0 failed
+=== e2e_help
+PASS index.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS index.html: button is collapsed and linked to the panel 
+PASS index.html: panel starts hidden 
+PASS index.html: click opens the panel (aria-expanded=true) 
+PASS index.html: panel is a dialog titled "Ask Met" 
+PASS index.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS index.html: focus moves to the question box 
+PASS index.html: the question box has a label 
+PASS index.html: log is a polite live region 
+PASS binder.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS binder.html: button is collapsed and linked to the panel 
+PASS binder.html: panel starts hidden 
+PASS binder.html: click opens the panel (aria-expanded=true) 
+PASS binder.html: panel is a dialog titled "Ask Met" 
+PASS binder.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS binder.html: focus moves to the question box 
+PASS binder.html: the question box has a label 
+PASS binder.html: log is a polite live region 
+PASS compare.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS compare.html: button is collapsed and linked to the panel 
+PASS compare.html: panel starts hidden 
+PASS compare.html: click opens the panel (aria-expanded=true) 
+PASS compare.html: panel is a dialog titled "Ask Met" 
+PASS compare.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS compare.html: focus moves to the question box 
+PASS compare.html: the question box has a label 
+PASS compare.html: log is a polite live region 
+PASS request.html: floating "Ask Met" button is visible ?
+Ask Met
+PASS request.html: button is collapsed and linked to the panel 
+PASS request.html: panel starts hidden 
+PASS request.html: click opens the panel (aria-expanded=true) 
+PASS request.html: panel is a dialog titled "Ask Met" 
+PASS request.html: Met greets the visitor by name Met says:
+
+Bonjou! I am Met, Sub-Ready's helper. Ask me abou
+PASS request.html: focus moves to the question box 
+PASS request.html: the question box has a label 
+PASS request.html: log is a polite live region 
+PASS index.html: nav and footer link to request.html 
+PASS binder.html: nav and footer link to request.html 
+PASS compare.html: nav and footer link to request.html 
+PASS request.html: nav and footer link to request.html 
+PASS trial answer says 3-day (from js/config.js) Met says:
+
+The class binder has a 3-day free trial with no card and no account. A trial th
+PASS live config trial is 3 days 3
+PASS pricing: $5 Teacher, $49 Building, PayPal Met says:
+
+The one-day tool is free. After the 3-day free trial, the class binde
+PASS cancel: PayPal Settings > Payments > Manage automatic payments Met says:
+
+You cancel in PayPal, not on Sub-Ready: open PayPal and go to Setting
+PASS privacy: no server, anonymous counts only Met says:
+
+Sub-Ready is a static web page with no server, no account and no data
+PASS on-device AI: Chrome 148 and 22 GB 
+PASS unlock answer mentions the I- subscription ID Met says:
+
+After you approve the subscription in PayPal, Sub-Ready shows a thank
+PASS printing answer mentions the print dialog / PDF 
+PASS refund: states the 7-day policy, cannot process it itself, mentions PayPal 
+PASS Met explains its name (mèt, Kreyòl for teacher) 
+PASS unknown question: says it does not know Met says:
+
+I do not know the answer to that, and I would rather say so than gues
+PASS unknown question: points to the request page 
+PASS the question and answers are in the log in order 
+PASS chat stored nothing in the browser 
+PASS chat made no outside requests []
+PASS a suggested-question chip asks and answers 
+PASS the bot link opens the request page https://getsubready.com/request.html
+PASS button can take keyboard focus 
+PASS Enter on the button opens Met and focuses the box 
+PASS typing and Enter sends the question and gets an answer 
+PASS focus stays in the question box after sending 
+PASS Tab walks from the box through Send and the request link inside the panel ['metSend||', '||request.html', '||']
+PASS Shift+Tab reaches every suggestion chip and the close button ['request', 'cancel', 'privacy', 'trial-length', 'pricing', 'how-it-works', '', 'metLog', 'metClose']
+PASS Tab from the box goes to Send 
+PASS Escape closes the panel 
+PASS Escape returns focus to the Ask Met button 
+PASS Space on the button reopens it 
+PASS the close button closes it and returns focus 
+PASS every control in the panel has an accessible name 
+PASS Met is hidden in print 
+PASS headline: build it for you, usually within a few days Need something Sub-Ready doesn’t do yet? Tell us and we’ll build it for you, usually within a few days.
+PASS page says we can’t promise every request 
+PASS page says a free GitHub account is needed 
+PASS page warns the issue is public and to leave out student names 
+PASS page says no email is collected and has no email field 
+PASS fields: need, why, grade/subject 
+PASS every field has a visible label 
+PASS empty form: asks for what they need, opens nothing 
+PASS without the public/no-student-names tick it refuses 
+PASS live preview shows the exact issue text 
+PASS opens https://github.com/rerum-svg/sub-ready/issues/new in a new tab https://github.com/rerum-svg/sub-ready/issues/new?title=Feature%20request%3A%20A%20report%
+PASS issue title is prefilled Feature request: A report card comment generator, with names left out
+PASS issue body has what / why / grade and no email 
+PASS issue label is enhancement 
+PASS a fallback link is shown too 
+PASS status tells them to press Submit on GitHub 
+PASS Copy request copies the title and body Feature request: A report card comment generator, with names
+PASS Copy request says nothing was sent 
+PASS the need box caps at 1200 characters 
+PASS the form can be submitted from the keyboard 
+PASS Met on the request page: honest about speed ("usually deliver within a few days") Met says:
+
+We aim to build what teachers ask for and usually deliver within a fe
+PASS mobile: panel fits the screen {'x': 8, 'y': 20, 'width': 374, 'height': 710}
+PASS mobile: no horizontal scroll 
+PASS mobile: request page has no horizontal scroll 
+PASS no console or page errors []
+PASS no outside requests were made while using Met and the request form []
+96 passed, 0 failed
+=== e2e_launch
+PASS visit: page-index, visit and src-reddit are counted, nothing else ['page-index', 'visit', 'src-reddit']
+PASS visit: every request is a plain GET to the counter with no query string 
+PASS visit: counter namespace is getsubready-com 
+PASS visit: no referrer, no cookie, no auth header sent to the counter [None, None, None]
+PASS visit: the site set no cookies []
+PASS reload in the same tab: not counted again ['page-index', 'visit', 'src-reddit']
+PASS binder, same session: page-binder and trial_start only (visit and src not repeated) ['page-binder', 'trial_start']
+PASS binder reload: the trial start is not counted twice []
+PASS binder: building a print pack counts binder_pack once ['binder_pack']
+PASS binder: print button counts print ['print']
+PASS no JS errors (counter run) []
+PASS one-day tool: finishing a plan counts plan_built ['plan_built']
+PASS copy as text counts copy_text ['copy_text']
+PASS print counts print ['print']
+PASS counts carry no plan text: nothing but the fixed key in any counter URL 
+PASS Subscribe (Teacher) click counts subscribe_teacher ['subscribe_teacher']
+PASS PayPal receives the Teacher plan id from config 
+PASS approval counts approved_teacher and unlocks the browser ['approved_teacher']
+PASS thank-you panel keeps the cancel instructions and links to the binder 
+PASS an unlocked browser opens the binder as Teacher plan and does not start a trial Teacher plan
+PASS Subscribe (Building) click counts subscribe_building and uses the Building plan id ['subscribe_building']
+PASS approval counts approved_building ['approved_building']
+PASS a bad subscription id is rejected with a message and does not unlock That doesn’t look like a PayPal subscription ID. It starts with I- (for example I-AB12CD34EF56).
+PASS a good subscription id (any case, with spaces) unlocks this browser 
+PASS Do Not Track: nothing is counted []
+PASS Global Privacy Control: nothing is counted []
+PASS automated browser: nothing is counted []
+PASS ?nostats=1: opts this browser out, nothing counted []
+PASS opt-out persists across pages []
+PASS ?nostats=0: counting resumes ['page-index', 'visit']
+PASS unknown ?src= label is counted as src-other only ['page-index', 'visit', 'src-other']
+PASS counter service down: the site still works and throws no errors []
+PASS index.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS binder.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS compare.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS request.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS privacy.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS terms.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS refunds.html: loads (HTTP 200) and footer links Privacy, Terms, Refunds ['privacy.html', 'privacy.html', 'terms.html', 'refunds.html', 'request.html', 'compare.html']
+PASS privacy.html: key text present on the rendered page 
+PASS terms.html: key text present on the rendered page 
+PASS refunds.html: key text present on the rendered page 
+PASS 375px index.html: no sideways scrolling (375 of 375) []
+PASS 375px index.html: regular buttons are at least 36px tall []
+PASS 375px binder.html: no sideways scrolling (375 of 375) []
+PASS 375px binder.html: regular buttons are at least 36px tall []
+PASS 375px compare.html: no sideways scrolling (375 of 375) []
+PASS 375px compare.html: regular buttons are at least 36px tall []
+PASS 375px request.html: no sideways scrolling (375 of 375) []
+PASS 375px request.html: regular buttons are at least 36px tall []
+PASS 375px privacy.html: no sideways scrolling (375 of 375) []
+PASS 375px privacy.html: regular buttons are at least 36px tall []
+PASS 375px terms.html: no sideways scrolling (375 of 375) []
+PASS 375px terms.html: regular buttons are at least 36px tall []
+PASS 375px refunds.html: no sideways scrolling (375 of 375) []
+PASS 375px refunds.html: regular buttons are at least 36px tall []
+PASS 375px binder.html?src=onfile: no sideways scrolling (375 of 375) []
+PASS 375px binder.html?src=onfile: regular buttons are at least 36px tall []
+PASS 375px: Met panel fits inside the screen [8, 367, 207.765625, 742, 375, 812]
+PASS 404: unknown address gets HTTP 404 and our own page 404
+PASS 404: nested address still styled (absolute paths) 404
+PASS LIVE: real counter API received visit, page-index and src-pack from the live site (test namespace getsubready-livetest-1796388706) {'visit': 1, 'page-index': 1, 'src-pack': 1}
+62 passed, 0 failed
